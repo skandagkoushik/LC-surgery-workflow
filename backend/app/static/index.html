@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alpha — Phase-Aware Surgical Safety Assistant</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      :root {
+        --bg: #0b111e; --panel: #131c2e; --panel-alt: #182338; --border: #25344f;
+        --text: #e8eef9; --muted: #93a4c3; --accent: #3b82f6; --safe: #10b981;
+        --warn: #f59e0b; --danger: #ef4444;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+      .app-shell { max-width: 1440px; margin: 0 auto; padding: 16px 20px; }
+      .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 14px; }
+      .brand h1 { margin: 0; font-size: 1.15rem; }
+      .brand small { color: var(--muted); }
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      select, button, textarea { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 0.88rem; }
+      button { cursor: pointer; font-weight: 600; }
+      button.primary { background: var(--accent); border-color: var(--accent); }
+      button.safe { background: var(--safe); border-color: var(--safe); color: #041b11; }
+      button.danger { background: var(--danger); border-color: var(--danger); }
+      button.warn { background: var(--warn); border-color: var(--warn); color: #1f1402; }
+      .phase-ribbon { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 14px; }
+      .phase-pill { padding: 10px 8px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); text-align: center; cursor: pointer; }
+      .phase-pill.active { background: #1d3557; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+      .phase-pill.gate { border-color: var(--warn); }
+      .phase-pill .pid { font-weight: 700; font-size: 0.85rem; color: #93c5fd; }
+      .phase-pill .pname { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+      .alert-banner { background: rgba(239,68,68,0.16); border: 2px solid var(--danger); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+      .main-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+      .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+      .card h2 { margin: 0 0 10px; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; }
+      .video-frame { width: 100%; aspect-ratio: 4/3; background: #060911; border-radius: 10px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .video-frame img { width: 100%; height: 100%; object-fit: contain; }
+      .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .badge { padding: 4px 9px; border-radius: 999px; font-size: 0.78rem; background: var(--panel-alt); border: 1px solid var(--border); }
+      .badge.tool { border-color: var(--accent); color: #bfdbfe; }
+      .badge.clipper { border-color: var(--danger); background: rgba(239,68,68,0.2); color: #fecaca; }
+      .checklist-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
+      .event-list { max-height: 240px; overflow-y: auto; font-size: 0.82rem; }
+      .event-row { padding: 6px 8px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 8px; }
+      .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .metric-box { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+      .metric-box .val { font-size: 1.25rem; font-weight: 700; color: #93c5fd; }
+      .metric-box .lbl { font-size: 0.75rem; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const { useEffect, useState } = React;
+
+      function App() {
+        const [state, setState] = useState(null);
+        const [cases, setCases] = useState([]);
+        const [selectedCase, setSelectedCase] = useState("");
+        const [speed, setSpeed] = useState(1);
+        const [events, setEvents] = useState([]);
+        const [evalMetrics, setEvalMetrics] = useState(null);
+
+        const refreshMeta = async () => {
+          const [cRes, eRes, evRes] = await Promise.all([
+            fetch("/api/cases").then((r) => r.json()),
+            fetch("/api/events?limit=40").then((r) => r.json()),
+            fetch("/api/evaluation").then((r) => r.json()),
+          ]);
+          const loaded = cRes.cases || [];
+          setCases(loaded);
+          if (!selectedCase && loaded.length > 0) {
+            const testCase = loaded.find((c) => c.split === "test") || loaded[0];
+            setSelectedCase(testCase.case_id);
+          }
+          setEvents(eRes.events || []);
+          setEvalMetrics(evRes);
+        };
+
+        useEffect(() => {
+          fetch("/api/state").then((r) => r.json()).then(setState);
+          refreshMeta();
+          const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+          const ws = new WebSocket(`${proto}//${window.location.host}/ws/live`);
+          ws.onmessage = (msg) => {
+            setState(JSON.parse(msg.data));
+            fetch("/api/events?limit=40").then((r) => r.json()).then((d) => setEvents(d.events || []));
+          };
+          return () => ws.close();
+        }, []);
+
+        const post = async (url, body) => {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body || {}),
+          });
+          const data = await res.json();
+          if (data.active_phase) setState(data);
+          refreshMeta();
+        };
+
+        if (!state) return <div className="app-shell">Connecting to Alpha Safety Pipeline...</div>;
+        const rules = state.rules || {};
+        const phases = state.phases_catalog || [];
+
+        return (
+          <div className="app-shell">
+            <div className="topbar">
+              <div className="brand">
+                <h1>Alpha — Phase-Aware Surgical Safety Assistant</h1>
+                <small>Team 26NGB20172 · Local Offline Compute · {rules.advisory_notice}</small>
+              </div>
+              <div className="controls">
+                <select value={selectedCase} onChange={(e) => setSelectedCase(e.target.value)}>
+                  {cases.map((c) => (
+                    <option key={c.case_id} value={c.case_id}>{c.case_id} ({c.dataset})</option>
+                  ))}
+                </select>
+                <select value={speed} onChange={(e) => setSpeed(e.target.value)}>
+                  <option value={1}>1 FPS</option>
+                  <option value={2}>2x</option>
+                  <option value={5}>5x</option>
+                </select>
+                {!state.running ? (
+                  <>
+                    <button className="primary" onClick={() => post("/api/stream/start", { case_id: selectedCase, speed: Number(speed) })}>Start Case</button>
+                    <button onClick={() => post("/api/stream/start_camera", { device_index: 0 })}>Live Capture</button>
+                  </>
+                ) : (
+                  <button className="danger" onClick={() => post("/api/stream/stop", {})}>Stop</button>
+                )}
+              </div>
+            </div>
+
+            <div className="phase-ribbon">
+              {phases.map((p) => (
+                <div key={p.id} className={`phase-pill ${state.active_phase?.id === p.id ? "active" : ""} ${(p.id === "P2" || p.id === "P7") ? "gate" : ""}`}
+                  onClick={() => post("/api/action/phase_override", { phase_id: p.id })}>
+                  <div className="pid">{p.id}</div>
+                  <div className="pname">{p.name}</div>
+                </div>
+              ))}
+            </div>
+
+            {rules.clipper_alert_active && (
+              <div className="alert-banner">
+                <div><strong>CRITICAL SAFETY ALERT: Clipper detected while CVS is UNCONFIRMED</strong></div>
+                <div className="controls">
+                  <button className="safe" onClick={() => post("/api/action/cvs", { confirm_all: true })}>Confirm CVS</button>
+                  <button className="warn" onClick={() => post("/api/action/alert", { action: "override", reason: "Surgeon override" })}>Override</button>
+                  <button onClick={() => post("/api/action/alert", { action: "dismiss" })}>Dismiss</button>
+                </div>
+              </div>
+            )}
+
+            <div className="main-grid">
+              <div>
+                <div className="card">
+                  <h2><span>Live Feed · Frame {state.frame_idx}/{state.total_frames || "-"}</span><span className="badge">{state.active_phase?.id} ({Math.round((state.phase_confidence || 0) * 100)}%)</span></h2>
+                  <div className="video-frame">
+                    {state.frame_jpeg ? <img src={`data:image/jpeg;base64,${state.frame_jpeg}`} /> : <span>Select a case and click Start Case</span>}
+                  </div>
+                  <div className="badge-row">
+                    <span className="badge">CBD Track: {state.cbd_track?.status} ({state.cbd_track?.confidence})</span>
+                    {(state.detected_tools || []).map((t) => <span key={t} className={`badge ${t === "Clipper" ? "clipper" : "tool"}`}>{t}</span>)}
+                  </div>
+                </div>
+                {evalMetrics?.available && (
+                  <div className="card">
+                    <h2>Evaluation Metrics</h2>
+                    <div className="metrics-grid">
+                      <div className="metric-box"><div className="val">{evalMetrics.cholec80_test_phase_accuracy_pct}%</div><div className="lbl">Cholec80 Test Acc</div></div>
+                      <div className="metric-box"><div className="val">{evalMetrics.heichole_external_phase_accuracy_pct}%</div><div className="lbl">HeiChole External Acc</div></div>
+                      <div className="metric-box"><div className="val">{evalMetrics.avg_tcn_latency_ms_per_frame} ms</div><div className="lbl">TCN Latency/Frame</div></div>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <div>
+                <div className="card">
+                  <h2><span>CVS Checklist Gate</span><span className="badge">{rules.cvs_confirmed ? "CONFIRMED" : "ACTIVE"}</span></h2>
+                  {(rules.cvs_criteria || []).map((c) => (
+                    <label key={c.id} className="checklist-item">
+                      <input type="checkbox" checked={Boolean(rules.cvs_status?.[c.id])} onChange={(e) => post("/api/action/cvs", { criterion_id: c.id, confirmed: e.target.checked })} />
+                      <span>{c.label}</span>
+                    </label>
+                  ))}
+                  {!rules.cvs_confirmed && <button className="safe" onClick={() => post("/api/action/cvs", { confirm_all: true })}>Confirm All 3 CVS</button>}
+                </div>
+                <div className="card">
+                  <h2><span>Pre-Closure Count (P7)</span><span className="badge">{rules.closure_counts_confirmed ? "DONE" : "STANDBY"}</span></h2>
+                  {(rules.closure_count_items || []).map((item) => (
+                    <label key={item.id} className="checklist-item">
+                      <input type="checkbox" checked={Boolean(rules.closure_counts?.[item.id])} onChange={(e) => post("/api/action/closure_count", { item_id: item.id, confirmed: e.target.checked })} />
+                      <span>{item.label}</span>
+                    </label>
+                  ))}
+                  {!rules.closure_counts_confirmed && <button className="primary" onClick={() => post("/api/action/closure_count", { confirm_all: true })}>Confirm All Counts</button>}
+                </div>
+                <div className="card">
+                  <h2>Timestamped Audit Log</h2>
+                  <div className="event-list">
+                    {events.map((ev) => (
+                      <div key={ev.id} className="event-row">
+                        <span><strong>{ev.event_type}</strong> · {ev.phase_id} (f{ev.frame_idx})</span>
+                        <span>{new Date(ev.timestamp).toLocaleTimeString()}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>

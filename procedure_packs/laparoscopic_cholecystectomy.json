@@ -1,0 +1,77 @@
+{
+  "pack_id": "laparoscopic_cholecystectomy",
+  "name": "Laparoscopic Cholecystectomy",
+  "version": "1.0.0",
+  "hospital": "Hospital Default (Editable)",
+  "advisory_notice": "Advisory only. Surgeon retains full clinical judgement and authority.",
+  "phases": [
+    {"id": "P1", "index": 0, "name": "Preparation"},
+    {"id": "P2", "index": 1, "name": "Calot triangle dissection"},
+    {"id": "P3", "index": 2, "name": "Clipping and cutting"},
+    {"id": "P4", "index": 3, "name": "Gallbladder dissection"},
+    {"id": "P5", "index": 4, "name": "Gallbladder packaging"},
+    {"id": "P6", "index": 5, "name": "Cleaning and coagulation"},
+    {"id": "P7", "index": 6, "name": "Gallbladder retraction"}
+  ],
+  "tools": [
+    "Grasper",
+    "Bipolar",
+    "Hook",
+    "Scissors",
+    "Clipper",
+    "Irrigator",
+    "SpecimenBag"
+  ],
+  "cvs_criteria": [
+    {
+      "id": "cvs_1",
+      "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+      "short": "Triangle cleared"
+    },
+    {
+      "id": "cvs_2",
+      "label": "Lower third of gallbladder separated from cystic plate",
+      "short": "Cystic plate separated"
+    },
+    {
+      "id": "cvs_3",
+      "label": "Two and only two structures seen entering the gallbladder",
+      "short": "Two structures only"
+    }
+  ],
+  "closure_count_items": [
+    {"id": "count_instruments", "label": "Surgical instruments count verified"},
+    {"id": "count_needles", "label": "Suture needles count verified"},
+    {"id": "count_sponges", "label": "Gauze / sponges count verified"}
+  ],
+  "safety_gates": [
+    {
+      "id": "cvs_dissection_gate",
+      "type": "checklist",
+      "trigger_phase": "P2",
+      "title": "Critical View of Safety (CVS) Verification",
+      "message": "Confirm all 3 SAGES CVS criteria before clipping or cutting any duct.",
+      "dismissible": false
+    },
+    {
+      "id": "clipper_safety_alert",
+      "type": "alert",
+      "trigger_tool": "Clipper",
+      "trigger_phase_fallback": "P3",
+      "condition": "cvs_unconfirmed",
+      "severity": "critical",
+      "title": "SAFETY ALERT: Clipper Detected Before CVS Confirmed",
+      "message": "Clipper tool visible (or Clipping phase entered) while Critical View of Safety is unconfirmed. Verify anatomy before clipping.",
+      "dismissible": true,
+      "overridable": true
+    },
+    {
+      "id": "closure_count_reminder",
+      "type": "checklist",
+      "trigger_phase": "P7",
+      "title": "Pre-Closure Count Reminder",
+      "message": "Complete instrument, needle, and sponge counts before port closure.",
+      "dismissible": true
+    }
+  ]
+}

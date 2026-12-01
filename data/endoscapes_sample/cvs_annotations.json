@@ -1,0 +1,2006 @@
+{
+  "endoscapes_vid10": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "1": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "2": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "4": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "5": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "6": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "7": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "8": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    }
+  },
+  "endoscapes_vid100": {
+    "0": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "1": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "2": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "3": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "4": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "5": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "6": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "7": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "8": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "9": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "10": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "11": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "12": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    }
+  },
+  "endoscapes_vid105": {
+    "0": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "1": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "2": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "3": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "4": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "5": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "6": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "7": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "8": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "11": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "12": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    }
+  },
+  "endoscapes_vid110": {
+    "0": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "1": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "2": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "3": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "4": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "5": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "6": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "7": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "8": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "9": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "11": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "12": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "13": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "14": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "15": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    }
+  },
+  "endoscapes_vid116": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "1": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "2": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "4": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "5": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "6": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "7": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "8": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "10": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "11": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "12": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "13": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "14": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    }
+  },
+  "endoscapes_vid117": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "1": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "2": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "4": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "5": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "6": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "7": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "8": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "9": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "10": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "11": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "12": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "13": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "14": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "15": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "16": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "17": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "18": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "19": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "20": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "21": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    }
+  },
+  "endoscapes_vid119": {
+    "0": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "1": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "2": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "3": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "4": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "5": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "6": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "7": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "8": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "10": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "11": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "12": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "13": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "14": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "15": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "16": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "17": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "18": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "19": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "20": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "21": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "22": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "23": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "24": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "25": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "26": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "27": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "28": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "29": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "30": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "31": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "32": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "33": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "34": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "35": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "36": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "37": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "38": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "39": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "40": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "41": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "42": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "43": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    }
+  },
+  "endoscapes_vid36": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "1": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "2": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "4": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "5": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "6": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "7": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "8": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "11": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "12": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "13": {
+      "c1": true,
+      "c2": false,
+      "c3": false
+    },
+    "14": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "15": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    }
+  },
+  "endoscapes_vid38": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "1": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "2": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "4": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "5": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "6": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "7": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "8": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "11": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "12": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "13": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "14": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "15": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    }
+  },
+  "endoscapes_vid39": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "1": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "2": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "4": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "5": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "6": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "7": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "8": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "11": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "12": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "13": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "14": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "15": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "16": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "17": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "18": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "19": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "20": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "21": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "22": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    }
+  },
+  "endoscapes_vid4": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "1": {
+      "c1": true,
+      "c2": false,
+      "c3": false
+    },
+    "2": {
+      "c1": true,
+      "c2": false,
+      "c3": false
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "4": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "5": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "6": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "7": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "8": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "10": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "11": {
+      "c1": true,
+      "c2": false,
+      "c3": false
+    },
+    "12": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "13": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "14": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "15": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "16": {
+      "c1": true,
+      "c2": false,
+      "c3": false
+    },
+    "17": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "18": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "19": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "20": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    }
+  },
+  "endoscapes_vid57": {
+    "0": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "1": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "2": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "3": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "4": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "5": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "6": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "7": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "8": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "9": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "10": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "11": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "12": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "13": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "14": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "15": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "16": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "17": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "18": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    }
+  },
+  "endoscapes_vid65": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "1": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "2": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "4": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "5": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "6": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "7": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "8": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "11": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "12": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "13": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "14": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "15": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "16": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "17": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "18": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "19": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "20": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "21": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    }
+  },
+  "endoscapes_vid83": {
+    "0": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "1": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "2": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "4": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "5": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "6": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "7": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "8": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "11": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "12": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "13": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "14": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    }
+  },
+  "endoscapes_vid90": {
+    "0": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "1": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "2": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "4": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "5": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "6": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "7": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "8": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "10": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "11": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "12": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "13": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    }
+  },
+  "endoscapes_vid131": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "1": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "2": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "4": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "5": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "6": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "7": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "8": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "9": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "10": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    },
+    "11": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "12": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "13": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "14": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "15": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "16": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "17": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "18": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    }
+  },
+  "endoscapes_vid142": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "1": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "2": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "4": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "5": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "6": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "7": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "8": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "9": {
+      "c1": true,
+      "c2": false,
+      "c3": true
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "11": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    }
+  },
+  "endoscapes_vid153": {
+    "0": {
+      "c1": true,
+      "c2": false,
+      "c3": false
+    },
+    "1": {
+      "c1": true,
+      "c2": false,
+      "c3": false
+    },
+    "2": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "4": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "5": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "6": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "7": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "8": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "11": {
+      "c1": true,
+      "c2": false,
+      "c3": false
+    },
+    "12": {
+      "c1": true,
+      "c2": false,
+      "c3": false
+    },
+    "13": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "14": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "15": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "16": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "17": {
+      "c1": true,
+      "c2": true,
+      "c3": false
+    },
+    "18": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "19": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "20": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    }
+  },
+  "endoscapes_vid159": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "1": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "2": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "4": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "5": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "6": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "7": {
+      "c1": true,
+      "c2": true,
+      "c3": true
+    }
+  },
+  "endoscapes_vid169": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "1": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "2": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "4": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "5": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "6": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "7": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "8": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    }
+  },
+  "endoscapes_vid170": {
+    "0": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "1": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "2": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "3": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "4": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "5": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "6": {
+      "c1": false,
+      "c2": true,
+      "c3": true
+    },
+    "7": {
+      "c1": false,
+      "c2": true,
+      "c3": false
+    },
+    "8": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "11": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "12": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "13": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "14": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "15": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "16": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "17": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "18": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "19": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "20": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "21": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "22": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "23": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "24": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "25": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "26": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "27": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "28": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "29": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    }
+  },
+  "endoscapes_vid189": {
+    "0": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "1": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "2": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "3": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "4": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "5": {
+      "c1": false,
+      "c2": false,
+      "c3": false
+    },
+    "6": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "7": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "8": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "9": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    },
+    "10": {
+      "c1": false,
+      "c2": false,
+      "c3": true
+    }
+  }
+}

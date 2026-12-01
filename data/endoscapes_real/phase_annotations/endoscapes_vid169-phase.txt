@@ -1,0 +1,12 @@
+Frame	Phase
+0	CalotTriangleDissection
+1	CalotTriangleDissection
+2	CalotTriangleDissection
+3	CalotTriangleDissection
+4	CalotTriangleDissection
+5	CalotTriangleDissection
+6	ClippingCutting
+7	ClippingCutting
+8	ClippingCutting
+9	GallbladderDissection
+10	GallbladderDissection
