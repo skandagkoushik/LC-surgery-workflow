@@ -47,8 +47,9 @@ class CBDOriginTracker:
     ANCHOR_REFINEMENT_WINDOW = 6
 
     def __init__(self) -> None:
-        self._orb = cv2.ORB_create(nfeatures=128, scaleFactor=1.2, nlevels=4)
+        self._orb = cv2.ORB_create(nfeatures=160, scaleFactor=1.2, nlevels=4, edgeThreshold=11)
         self._matcher = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=False)
+        self._clahe = cv2.createCLAHE(clipLimit=2.5, tileGridSize=(8, 8))
         self.reset()
 
     def reset(self) -> None:
@@ -171,11 +172,12 @@ class CBDOriginTracker:
     ) -> Tuple[List[cv2.KeyPoint], Optional[np.ndarray]]:
         h, w = gray.shape
         x, y, bw, bh = roi
-        mask = np.zeros_like(gray)
+        enhanced = self._clahe.apply(gray)
+        mask = np.zeros_like(enhanced)
         x0, y0 = max(0, x - margin), max(0, y - margin)
         x1, y1 = min(w, x + bw + margin), min(h, y + bh + margin)
         mask[y0:y1, x0:x1] = 255
-        kps, desc = self._orb.detectAndCompute(gray, mask)
+        kps, desc = self._orb.detectAndCompute(enhanced, mask)
         return list(kps or []), desc
 
     def _set_reference_anchor(
@@ -188,7 +190,7 @@ class CBDOriginTracker:
         cx = x + bw / 2.0
         cy = y + bh / 2.0
         pts = self._extract_flow_points(gray, roi)
-        kps, desc = self._extract_orb_in_roi(gray, roi, margin=12)
+        kps, desc = self._extract_orb_in_roi(gray, roi, margin=20)
 
         bbox = [int(x), int(y), int(bw), int(bh)]
         landmarks = self._build_landmarks(cx, cy, bw, bh)
@@ -205,7 +207,7 @@ class CBDOriginTracker:
         self.reference_landmarks = landmarks
         self.reference_keypoints = kps
         self.reference_descriptors = desc
-        self.reference_patch = gray[y : y + bh, x : x + bw].copy()
+        self.reference_patch = self._clahe.apply(gray[y : y + bh, x : x + bw].copy())
         self.reference_scale_spread = max(1.0, spread)
         self.frames_since_init = 0
 
@@ -226,77 +228,92 @@ class CBDOriginTracker:
     def _match_reference_anchor(
         self, gray: np.ndarray, search_roi: Tuple[int, int, int, int]
     ) -> Tuple[Optional[Tuple[float, float]], float, float]:
-        """Match current frame against stored reference ORB descriptors.
+        """Match current frame against stored reference ORB descriptors & multi-scale patch.
 
         Returns (estimated_center_xy, match_score [0..1], relative_scale).
         """
-        if (
-            self.reference_descriptors is None
-            or len(self.reference_keypoints) < 3
-            or self.origin_center is None
-        ):
+        if self.origin_center is None:
             return None, 0.0, 1.0
 
-        kps_cur, desc_cur = self._extract_orb_in_roi(gray, search_roi, margin=48)
-        if desc_cur is None or len(kps_cur) < 3:
-            return None, 0.0, 1.0
+        best_orb_score = 0.0
+        if self.reference_descriptors is not None and len(self.reference_keypoints) >= 3:
+            for margin in (56, 140):
+                kps_cur, desc_cur = self._extract_orb_in_roi(gray, search_roi, margin=margin)
+                if desc_cur is None or len(kps_cur) < 3:
+                    continue
+                try:
+                    knn = self._matcher.knnMatch(self.reference_descriptors, desc_cur, k=2)
+                except cv2.error:
+                    continue
 
-        try:
-            knn = self._matcher.knnMatch(self.reference_descriptors, desc_cur, k=2)
-        except cv2.error:
-            return None, 0.0, 1.0
+                good_matches = []
+                for pair in knn:
+                    if len(pair) == 2:
+                        m, n = pair
+                        if m.distance < 0.80 * n.distance:
+                            good_matches.append(m)
+                    elif len(pair) == 1 and pair[0].distance < 52:
+                        good_matches.append(pair[0])
 
-        good_matches = []
-        for pair in knn:
-            if len(pair) == 2:
-                m, n = pair
-                if m.distance < 0.78 * n.distance:
-                    good_matches.append(m)
-            elif len(pair) == 1 and pair[0].distance < 48:
-                good_matches.append(pair[0])
+                if len(good_matches) < 3:
+                    best_orb_score = max(best_orb_score, len(good_matches) / 8.0)
+                    continue
 
-        if len(good_matches) < 3:
-            # Template matching fallback against stored reference patch for 1 FPS pans
-            if self.reference_patch is not None and self.reference_patch.size > 0:
-                ph, pw = self.reference_patch.shape[:2]
-                gh, gw = gray.shape[:2]
-                sx, sy, sw, sh = search_roi
-                pad = 48
-                x0 = max(0, sx - pad)
-                y0 = max(0, sy - pad)
-                x1 = min(gw, sx + sw + pad)
-                y1 = min(gh, sy + sh + pad)
-                region = gray[y0:y1, x0:x1]
-                if region.shape[0] > ph and region.shape[1] > pw and float(region.std()) > 6.0:
-                    res = cv2.matchTemplate(region, self.reference_patch, cv2.TM_CCOEFF_NORMED)
+                src_pts = np.array([self.reference_keypoints[m.queryIdx].pt for m in good_matches], dtype=np.float32)
+                dst_pts = np.array([kps_cur[m.trainIdx].pt for m in good_matches], dtype=np.float32)
+                shifts = dst_pts - src_pts
+                med_shift = np.median(shifts, axis=0)
+                residuals = np.linalg.norm(shifts - med_shift, axis=1)
+                inliers = residuals < 18.0
+                inlier_count = int(inliers.sum())
+                if inlier_count >= 3:
+                    refined_shift = np.median(shifts[inliers], axis=0)
+                    est_cx = float(self.origin_center[0] + refined_shift[0])
+                    est_cy = float(self.origin_center[1] + refined_shift[1])
+                    src_spread = float(np.std(src_pts[inliers], axis=0).mean()) + 1e-5
+                    dst_spread = float(np.std(dst_pts[inliers], axis=0).mean()) + 1e-5
+                    rel_scale = float(np.clip(dst_spread / src_spread, 0.5, 2.0))
+                    match_ratio = min(1.0, inlier_count / max(5.0, len(self.reference_keypoints) * 0.35))
+                    return (est_cx, est_cy), float(match_ratio), rel_scale
+
+        # Multi-scale CLAHE template matching fallback for 1 FPS pans / lighting shifts
+        if self.reference_patch is not None and self.reference_patch.size > 0:
+            ph, pw = self.reference_patch.shape[:2]
+            gh, gw = gray.shape[:2]
+            sx, sy, sw, sh = search_roi
+            pad = 120
+            x0 = max(0, sx - pad)
+            y0 = max(0, sy - pad)
+            x1 = min(gw, sx + sw + pad)
+            y1 = min(gh, sy + sh + pad)
+            region = self._clahe.apply(gray[y0:y1, x0:x1])
+            if float(region.std()) > 6.0:
+                best_val = 0.0
+                best_center: Optional[Tuple[float, float]] = None
+                best_scale = 1.0
+                for scale in (0.85, 1.0, 1.15):
+                    tw = max(12, int(round(pw * scale)))
+                    th = max(12, int(round(ph * scale)))
+                    if region.shape[0] <= th or region.shape[1] <= tw:
+                        continue
+                    tmpl = (
+                        self.reference_patch
+                        if scale == 1.0
+                        else cv2.resize(self.reference_patch, (tw, th))
+                    )
+                    res = cv2.matchTemplate(region, tmpl, cv2.TM_CCOEFF_NORMED)
                     _, max_val, _, max_loc = cv2.minMaxLoc(res)
-                    if max_val >= 0.55:
-                        est_cx = float(x0 + max_loc[0] + pw / 2.0)
-                        est_cy = float(y0 + max_loc[1] + ph / 2.0)
-                        return (est_cx, est_cy), float(min(1.0, max_val)), 1.0
-            return None, len(good_matches) / 8.0, 1.0
+                    if max_val > best_val:
+                        best_val = float(max_val)
+                        best_center = (
+                            float(x0 + max_loc[0] + tw / 2.0),
+                            float(y0 + max_loc[1] + th / 2.0),
+                        )
+                        best_scale = scale
+                if best_val >= 0.45 and best_center is not None:
+                    return best_center, float(min(1.0, best_val)), best_scale
 
-        src_pts = np.array([self.reference_keypoints[m.queryIdx].pt for m in good_matches], dtype=np.float32)
-        dst_pts = np.array([kps_cur[m.trainIdx].pt for m in good_matches], dtype=np.float32)
-        shifts = dst_pts - src_pts
-        med_shift = np.median(shifts, axis=0)
-        residuals = np.linalg.norm(shifts - med_shift, axis=1)
-        inliers = residuals < 14.0
-        inlier_count = int(inliers.sum())
-        if inlier_count < 3:
-            return None, 0.25, 1.0
-
-        refined_shift = np.median(shifts[inliers], axis=0)
-        est_cx = float(self.origin_center[0] + refined_shift[0])
-        est_cy = float(self.origin_center[1] + refined_shift[1])
-
-        # Relative 3D depth/scale consistency from spatial spread of matched keypoints
-        src_spread = float(np.std(src_pts[inliers], axis=0).mean()) + 1e-5
-        dst_spread = float(np.std(dst_pts[inliers], axis=0).mean()) + 1e-5
-        rel_scale = float(np.clip(dst_spread / src_spread, 0.5, 2.0))
-
-        match_ratio = min(1.0, inlier_count / max(6.0, len(self.reference_keypoints) * 0.45))
-        return (est_cx, est_cy), float(match_ratio), rel_scale
+        return None, best_orb_score, 1.0
 
     def _track_optical_flow(
         self, gray: np.ndarray
@@ -448,23 +465,27 @@ class CBDOriginTracker:
         flow_center, flow_ratio, good_new = self._track_optical_flow(gray)
         ref_center, ref_score, rel_scale = self._match_reference_anchor(gray, search_roi)
 
-        # Fuse optical flow + reference descriptor match
-        if flow_center is not None and ref_center is not None:
+        # Fuse optical flow + reference descriptor match (only fuse ref_center when confident)
+        if flow_center is not None and ref_center is not None and ref_score >= 0.35:
             fused_cx = 0.65 * flow_center[0] + 0.35 * ref_center[0]
             fused_cy = 0.65 * flow_center[1] + 0.35 * ref_center[1]
             candidate_center: Optional[Tuple[float, float]] = (fused_cx, fused_cy)
         elif flow_center is not None:
             candidate_center = flow_center
-        elif ref_center is not None and ref_score >= 0.45:
+        elif ref_center is not None and ref_score >= 0.42:
             # Re-localize from 3D/2D reference descriptor memory after transient flow loss
             candidate_center = ref_center
         else:
             candidate_center = None
 
-        self.prev_gray = gray
+        # Only advance prev_gray on visible frames so transient occlusion frames don't poison LK flow
+        if visibility >= self.VISIBILITY_THRESHOLD:
+            self.prev_gray = gray
 
         # Check severe occlusion or complete loss of track
         if candidate_center is None or visibility < self.VISIBILITY_THRESHOLD:
+            if visibility < self.VISIBILITY_THRESHOLD:
+                self.points = None
             raw_conf = min(0.42, 0.35 * flow_ratio + 0.35 * ref_score + 0.30 * visibility)
             self._ema_confidence = (
                 raw_conf
@@ -472,8 +493,9 @@ class CBDOriginTracker:
                 else self.EMA_CONF_ALPHA * raw_conf + (1.0 - self.EMA_CONF_ALPHA) * self._ema_confidence
             )
             self._conf_window.append(raw_conf)
+            uncertain_conf = min(self._ema_confidence, self.CONFIDENCE_THRESHOLD - 0.05)
             return self._uncertain_state(
-                self._ema_confidence,
+                uncertain_conf,
                 0.0,
                 "CBD occluded or visual landmarks lost — status uncertain, verify anatomy visually.",
             )
@@ -490,15 +512,20 @@ class CBDOriginTracker:
             )
             jump_penalty = 0.25
 
-        # Scale/depth consistency penalty
-        scale_penalty = 0.15 if (rel_scale < 0.65 or rel_scale > 1.55) else 0.0
+        # Scale/depth consistency penalty (only when reference match is reliable)
+        scale_penalty = 0.15 if (ref_score >= 0.35 and (rel_scale < 0.65 or rel_scale > 1.55)) else 0.0
 
         # Compute raw confidence [0.0, 1.0]
-        if self.reference_descriptors is not None and len(self.reference_keypoints) >= 4:
-            raw_conf = 0.45 * flow_ratio + 0.30 * ref_score + 0.25 * max(visibility, clarity)
+        vis_clarity = max(visibility, clarity)
+        if flow_center is None and ref_center is not None:
+            raw_conf = 0.65 * ref_score + 0.35 * vis_clarity
+        elif self.reference_descriptors is not None and len(self.reference_keypoints) >= 4:
+            fused_conf = 0.45 * flow_ratio + 0.30 * ref_score + 0.25 * vis_clarity
+            flow_only_conf = 0.62 * flow_ratio + 0.33 * vis_clarity if flow_ratio >= 0.45 else 0.0
+            raw_conf = max(fused_conf, flow_only_conf)
         else:
             # Low-texture / synthetic fallback frames without rich ORB keypoints
-            raw_conf = 0.65 * flow_ratio + 0.35 * max(visibility, clarity)
+            raw_conf = 0.65 * flow_ratio + 0.35 * vis_clarity
         raw_conf = float(np.clip(raw_conf - jump_penalty - scale_penalty, 0.0, 0.98))
 
         self._conf_window.append(raw_conf)
@@ -534,10 +561,10 @@ class CBDOriginTracker:
         smoothed_cy = sy + smoothed_bbox[3] / 2.0
         self.current_center = (smoothed_cx, smoothed_cy)
 
-        # Replenish LK keypoints when track is healthy so long sequences don't decay
+        # Replenish LK keypoints when track is healthy or re-localized via reference anchor
         if good_new is not None and len(good_new) >= 8:
             self.points = good_new
-        elif smoothed_conf >= self.CONFIDENCE_THRESHOLD:
+        elif ref_center is not None or smoothed_conf >= self.CONFIDENCE_THRESHOLD:
             self.points = self._extract_flow_points(gray, tuple(smoothed_bbox))  # type: ignore[arg-type]
 
         assert self.origin_center is not None

@@ -37,9 +37,14 @@ class ResNet50ToolEncoder(nn.Module):
         self.backbone = backbone
         self.embed_dim = in_features
         self.tool_head = nn.Linear(in_features, num_tools)
+        self.cvs_head = nn.Linear(in_features, 3)
 
     def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
         """Return (embeddings [B, 2048], tool_logits [B, 7])."""
         feats = self.backbone(x)
         tool_logits = self.tool_head(feats)
         return feats, tool_logits
+
+    def forward_cvs(self, feats: torch.Tensor) -> torch.Tensor:
+        """Return 3-criterion CVS logits [B, 3] from backbone embeddings."""
+        return self.cvs_head(feats)

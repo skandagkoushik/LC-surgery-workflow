@@ -26,13 +26,16 @@ def main() -> None:
     OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
 
     test_cases = [c for c in discover_cases() if c.split == "test"]
+    # Pick up to 2 Endoscapes + 2 CholecSeg8k cases for visual grid diversity
+    preview_ids = {
+        c.case_id
+        for c in ([x for x in test_cases if x.dataset == "endoscapes2023"][:2]
+                  + [x for x in test_cases if x.dataset == "cholecseg8k"][:2])
+    }
     preview_tiles = []
 
     for case in test_cases:
-        pipeline.rules.reset_case_state()
-        pipeline.cbd_tracker.reset()
-        pipeline._feature_history.clear()
-        pipeline._ema_probs = None
+        pipeline.reset_temporal_state()
         pipeline.current_case_id = case.case_id
 
         frame_preds = []
@@ -41,32 +44,50 @@ def main() -> None:
             state = pipeline.process_frame(frame, sec_idx, total_frames=len(case.phase_labels))
             gt_idx = case.phase_labels[sec_idx] if sec_idx < len(case.phase_labels) else 0
             gt_id = CHOLEC80_PHASES[gt_idx]["id"]
-            pred_id = state["predicted_phase"]["id"]
+            pred_id = state["current_phase"]["id"]
             if pred_id == gt_id:
                 correct += 1
 
+            cbd = state["cbd_tracking"]
             frame_preds.append(
                 {
                     "sec_idx": sec_idx,
                     "gt_phase": gt_id,
                     "predicted_phase": pred_id,
                     "confidence": state["phase_confidence"],
+                    "phase_elapsed_seconds": state["phase_elapsed_seconds"],
                     "detected_tools": state["detected_tools"],
-                    "cbd_status": state["cbd_track"]["status"],
-                    "cbd_confidence": state["cbd_track"]["confidence"],
+                    "cbd_status": cbd["status"],
+                    "cbd_confidence": cbd["confidence"],
+                    "cbd_bbox": cbd["bbox"],
+                    "cbd_warning": cbd["warning"],
+                    "automated_cvs": state["automated_cvs"],
                     "show_cvs_checklist": state["rules"]["show_cvs_checklist"],
                     "clipper_alert_active": state["rules"]["clipper_alert_active"],
                 }
             )
 
             # Save a representative annotated frame from 4 diverse test cases
-            if len(preview_tiles) < 4 and sec_idx == min(len(case.phase_labels) - 1, 6):
+            if case.case_id in preview_ids and len(preview_tiles) < 4 and sec_idx == min(len(case.phase_labels) - 1, 6):
                 vis = cv2.resize(frame, (320, 220))
-                cbd = state["cbd_track"]
-                if cbd["center_xy"]:
-                    sx = int(cbd["center_xy"][0] * 320 / frame.shape[1])
-                    sy = int(cbd["center_xy"][1] * 220 / frame.shape[0])
-                    cv2.circle(vis, (sx, sy), 12, (0, 220, 120), 2)
+                sx_scale = 320.0 / frame.shape[1]
+                sy_scale = 220.0 / frame.shape[0]
+                if cbd["status"] == "tracking" and cbd["bbox"]:
+                    bx, by, bw, bh = cbd["bbox"]
+                    x0, y0 = int(bx * sx_scale), int(by * sy_scale)
+                    x1, y1 = int((bx + bw) * sx_scale), int((by + bh) * sy_scale)
+                    cv2.rectangle(vis, (x0, y0), (x1, y1), (0, 220, 120), 2)
+                elif cbd["status"] == "uncertain":
+                    cv2.putText(
+                        vis,
+                        "CBD: UNCERTAIN",
+                        (6, 192),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.38,
+                        (0, 165, 255),
+                        1,
+                        cv2.LINE_AA,
+                    )
                 cv2.putText(
                     vis,
                     f"{case.case_id[:15]} | Pred:{pred_id} ({int(state['phase_confidence']*100)}%) GT:{gt_id}",

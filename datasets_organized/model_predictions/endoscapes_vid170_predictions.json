@@ -7,12 +7,61 @@
       "sec_idx": 0,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.666,
+      "confidence": 0.7,
+      "phase_elapsed_seconds": 0.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
       "cbd_status": "tracking",
-      "cbd_confidence": 0.92,
+      "cbd_confidence": 0.96,
+      "cbd_bbox": [
+        350,
+        293,
+        136,
+        67
+      ],
+      "cbd_warning": null,
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.507
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.508
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.596
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.507
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.508
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.596
+        },
+        "all_met": false,
+        "overall_confidence": 0.537,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -20,12 +69,56 @@
       "sec_idx": 1,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.718,
+      "confidence": 0.738,
+      "phase_elapsed_seconds": 1.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
       "cbd_status": "uncertain",
-      "cbd_confidence": 0.98,
+      "cbd_confidence": 0.5,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.499
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.466
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.627
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.499
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.466
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.627
+        },
+        "all_met": false,
+        "overall_confidence": 0.531,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -33,12 +126,56 @@
       "sec_idx": 2,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.8,
+      "confidence": 0.801,
+      "phase_elapsed_seconds": 2.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
       "cbd_status": "uncertain",
-      "cbd_confidence": 0.94,
+      "cbd_confidence": 0.41,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.452
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.459
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.597
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.452
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.459
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.597
+        },
+        "all_met": false,
+        "overall_confidence": 0.503,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -46,12 +183,56 @@
       "sec_idx": 3,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.835,
+      "confidence": 0.831,
+      "phase_elapsed_seconds": 3.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
       "cbd_status": "uncertain",
-      "cbd_confidence": 0.93,
+      "cbd_confidence": 0.35,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.455
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.453
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.586
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.455
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.453
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.586
+        },
+        "all_met": false,
+        "overall_confidence": 0.498,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -59,12 +240,56 @@
       "sec_idx": 4,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.863,
+      "confidence": 0.854,
+      "phase_elapsed_seconds": 4.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
       "cbd_status": "uncertain",
-      "cbd_confidence": 0.93,
+      "cbd_confidence": 0.35,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.437
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.436
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.598
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.437
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.436
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.598
+        },
+        "all_met": false,
+        "overall_confidence": 0.49,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -72,12 +297,56 @@
       "sec_idx": 5,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.877,
+      "confidence": 0.865,
+      "phase_elapsed_seconds": 5.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
       "cbd_status": "uncertain",
-      "cbd_confidence": 0.77,
+      "cbd_confidence": 0.31,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.439
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.441
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.636
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.439
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.441
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.636
+        },
+        "all_met": false,
+        "overall_confidence": 0.505,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -85,12 +354,56 @@
       "sec_idx": 6,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.882,
+      "confidence": 0.867,
+      "phase_elapsed_seconds": 6.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
       "cbd_status": "uncertain",
-      "cbd_confidence": 0.8,
+      "cbd_confidence": 0.35,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.464
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.469
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.615
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.464
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.469
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.615
+        },
+        "all_met": false,
+        "overall_confidence": 0.516,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -98,12 +411,56 @@
       "sec_idx": 7,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.886,
+      "confidence": 0.872,
+      "phase_elapsed_seconds": 7.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
       "cbd_status": "uncertain",
-      "cbd_confidence": 0.88,
+      "cbd_confidence": 0.32,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.515
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.496
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.641
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.515
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.496
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.641
+        },
+        "all_met": false,
+        "overall_confidence": 0.551,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -111,12 +468,56 @@
       "sec_idx": 8,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.798,
+      "confidence": 0.767,
+      "phase_elapsed_seconds": 8.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
-      "cbd_status": "tracking",
-      "cbd_confidence": 0.86,
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.35,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.494
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.466
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.626
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.494
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.466
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.626
+        },
+        "all_met": false,
+        "overall_confidence": 0.529,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -124,12 +525,56 @@
       "sec_idx": 9,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.738,
+      "confidence": 0.698,
+      "phase_elapsed_seconds": 9.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
-      "cbd_status": "tracking",
-      "cbd_confidence": 0.98,
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.4,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD confidence dropped below threshold (0.40 < 0.55) \u2014 verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.476
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.454
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.614
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.476
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.454
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.614
+        },
+        "all_met": false,
+        "overall_confidence": 0.515,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -137,12 +582,56 @@
       "sec_idx": 10,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.7,
+      "confidence": 0.655,
+      "phase_elapsed_seconds": 10.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
       "cbd_status": "uncertain",
-      "cbd_confidence": 0.67,
+      "cbd_confidence": 0.44,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD confidence dropped below threshold (0.44 < 0.55) \u2014 verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.466
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.453
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.592
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.466
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.453
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.592
+        },
+        "all_met": false,
+        "overall_confidence": 0.504,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -150,12 +639,56 @@
       "sec_idx": 11,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.667,
+      "confidence": 0.631,
+      "phase_elapsed_seconds": 11.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
       "cbd_status": "uncertain",
-      "cbd_confidence": 0.5,
+      "cbd_confidence": 0.41,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.318
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.335
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.412
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.318
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.335
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.412
+        },
+        "all_met": false,
+        "overall_confidence": 0.355,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -163,12 +696,55 @@
       "sec_idx": 12,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.601,
+      "confidence": 0.527,
+      "phase_elapsed_seconds": 12.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
-      "cbd_confidence": 0.0,
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.21,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.355
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.286
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.34
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.355
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.286
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.34
+        },
+        "all_met": false,
+        "overall_confidence": 0.327,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -176,12 +752,55 @@
       "sec_idx": 13,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.558,
+      "confidence": 0.442,
+      "phase_elapsed_seconds": 13.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
-      "cbd_confidence": 0.0,
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.1,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.371
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.264
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.307
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.371
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.264
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.307
+        },
+        "all_met": false,
+        "overall_confidence": 0.314,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -189,12 +808,55 @@
       "sec_idx": 14,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.523,
+      "confidence": 0.372,
+      "phase_elapsed_seconds": 14.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
-      "cbd_confidence": 0.0,
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.05,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.379
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.254
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.292
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.379
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.254
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.292
+        },
+        "all_met": false,
+        "overall_confidence": 0.308,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -202,12 +864,55 @@
       "sec_idx": 15,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.507,
+      "confidence": 0.332,
+      "phase_elapsed_seconds": 15.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
-      "cbd_confidence": 0.0,
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.03,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.382
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.25
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.285
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.382
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.25
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.285
+        },
+        "all_met": false,
+        "overall_confidence": 0.306,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
@@ -215,38 +920,167 @@
       "sec_idx": 16,
       "gt_phase": "P2",
       "predicted_phase": "P2",
-      "confidence": 0.4,
+      "confidence": 0.236,
+      "phase_elapsed_seconds": 16.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
-      "cbd_confidence": 0.0,
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.01,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.384
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.248
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.282
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.384
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.248
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.282
+        },
+        "all_met": false,
+        "overall_confidence": 0.305,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": false
     },
     {
       "sec_idx": 17,
       "gt_phase": "P2",
-      "predicted_phase": "P2",
-      "confidence": 0.345,
+      "predicted_phase": "P3",
+      "confidence": 0.427,
+      "phase_elapsed_seconds": 0.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
-      "cbd_confidence": 0.0,
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.01,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.384
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.247
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.281
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.384
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.247
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.281
+        },
+        "all_met": false,
+        "overall_confidence": 0.304,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
-      "clipper_alert_active": false
+      "clipper_alert_active": true
     },
     {
       "sec_idx": 18,
       "gt_phase": "P3",
       "predicted_phase": "P3",
-      "confidence": 0.367,
+      "confidence": 0.449,
+      "phase_elapsed_seconds": 1.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
+      "cbd_status": "uncertain",
       "cbd_confidence": 0.0,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.385
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.246
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.28
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.385
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.246
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.28
+        },
+        "all_met": false,
+        "overall_confidence": 0.304,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": true
     },
@@ -254,12 +1088,55 @@
       "sec_idx": 19,
       "gt_phase": "P3",
       "predicted_phase": "P3",
-      "confidence": 0.376,
+      "confidence": 0.457,
+      "phase_elapsed_seconds": 2.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
+      "cbd_status": "uncertain",
       "cbd_confidence": 0.0,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.385
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.246
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.28
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.385
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.246
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.28
+        },
+        "all_met": false,
+        "overall_confidence": 0.304,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": true
     },
@@ -267,12 +1144,55 @@
       "sec_idx": 20,
       "gt_phase": "P3",
       "predicted_phase": "P3",
-      "confidence": 0.377,
+      "confidence": 0.45,
+      "phase_elapsed_seconds": 3.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
+      "cbd_status": "uncertain",
       "cbd_confidence": 0.0,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.385
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.246
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.28
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.385
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.246
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.28
+        },
+        "all_met": false,
+        "overall_confidence": 0.304,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": true
     },
@@ -280,12 +1200,55 @@
       "sec_idx": 21,
       "gt_phase": "P3",
       "predicted_phase": "P3",
-      "confidence": 0.377,
+      "confidence": 0.442,
+      "phase_elapsed_seconds": 4.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
+      "cbd_status": "uncertain",
       "cbd_confidence": 0.0,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.385
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.246
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.28
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.385
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.246
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.28
+        },
+        "all_met": false,
+        "overall_confidence": 0.304,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": true
     },
@@ -293,12 +1256,55 @@
       "sec_idx": 22,
       "gt_phase": "P3",
       "predicted_phase": "P3",
-      "confidence": 0.375,
+      "confidence": 0.434,
+      "phase_elapsed_seconds": 5.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
+      "cbd_status": "uncertain",
       "cbd_confidence": 0.0,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.385
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.246
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.28
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.385
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.246
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.28
+        },
+        "all_met": false,
+        "overall_confidence": 0.304,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": true
     },
@@ -306,12 +1312,55 @@
       "sec_idx": 23,
       "gt_phase": "P3",
       "predicted_phase": "P3",
-      "confidence": 0.375,
+      "confidence": 0.429,
+      "phase_elapsed_seconds": 6.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
+      "cbd_status": "uncertain",
       "cbd_confidence": 0.0,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.385
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.246
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.28
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.385
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.246
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.28
+        },
+        "all_met": false,
+        "overall_confidence": 0.304,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": true
     },
@@ -319,12 +1368,55 @@
       "sec_idx": 24,
       "gt_phase": "P3",
       "predicted_phase": "P3",
-      "confidence": 0.375,
+      "confidence": 0.41,
+      "phase_elapsed_seconds": 7.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
+      "cbd_status": "uncertain",
       "cbd_confidence": 0.0,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.385
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.246
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.28
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.385
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.246
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.28
+        },
+        "all_met": false,
+        "overall_confidence": 0.304,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": true
     },
@@ -332,12 +1424,55 @@
       "sec_idx": 25,
       "gt_phase": "P4",
       "predicted_phase": "P3",
-      "confidence": 0.373,
+      "confidence": 0.399,
+      "phase_elapsed_seconds": 8.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
+      "cbd_status": "uncertain",
       "cbd_confidence": 0.0,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.385
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.246
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.28
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.385
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.246
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.28
+        },
+        "all_met": false,
+        "overall_confidence": 0.304,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": true
     },
@@ -345,38 +1480,168 @@
       "sec_idx": 26,
       "gt_phase": "P4",
       "predicted_phase": "P3",
-      "confidence": 0.372,
+      "confidence": 0.393,
+      "phase_elapsed_seconds": 9.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
+      "cbd_status": "uncertain",
       "cbd_confidence": 0.0,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.385
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.246
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.28
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.385
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.246
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.28
+        },
+        "all_met": false,
+        "overall_confidence": 0.304,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": true,
       "clipper_alert_active": true
     },
     {
       "sec_idx": 27,
       "gt_phase": "P4",
-      "predicted_phase": "P3",
-      "confidence": 0.345,
+      "predicted_phase": "P4",
+      "confidence": 0.434,
+      "phase_elapsed_seconds": 0.0,
       "detected_tools": [
         "Grasper"
       ],
-      "cbd_status": "occluded",
-      "cbd_confidence": 0.0,
-      "show_cvs_checklist": true,
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.11,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.387
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.265
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.354
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.387
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.265
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.354
+        },
+        "all_met": false,
+        "overall_confidence": 0.335,
+        "threshold": 0.65
+      },
+      "show_cvs_checklist": false,
       "clipper_alert_active": true
     },
     {
       "sec_idx": 28,
       "gt_phase": "P4",
       "predicted_phase": "P4",
-      "confidence": 0.336,
+      "confidence": 0.428,
+      "phase_elapsed_seconds": 1.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
-      "cbd_status": "occluded",
-      "cbd_confidence": 0.5,
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.24,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.419
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.339
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.492
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.419
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.339
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.492
+        },
+        "all_met": false,
+        "overall_confidence": 0.417,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": false,
       "clipper_alert_active": true
     },
@@ -384,12 +1649,56 @@
       "sec_idx": 29,
       "gt_phase": "P4",
       "predicted_phase": "P4",
-      "confidence": 0.325,
+      "confidence": 0.401,
+      "phase_elapsed_seconds": 2.0,
       "detected_tools": [
-        "Grasper"
+        "Grasper",
+        "Hook"
       ],
       "cbd_status": "uncertain",
-      "cbd_confidence": 0.98,
+      "cbd_confidence": 0.28,
+      "cbd_bbox": null,
+      "cbd_warning": "CBD occluded or visual landmarks lost \u2014 status uncertain, verify anatomy visually.",
+      "automated_cvs": {
+        "criteria": {
+          "cvs_1": {
+            "id": "cvs_1",
+            "label": "Hepatocystic triangle cleared of fat and fibrous tissue",
+            "short": "Triangle cleared",
+            "met": false,
+            "confidence": 0.435
+          },
+          "cvs_2": {
+            "id": "cvs_2",
+            "label": "Lower third of gallbladder separated from cystic plate",
+            "short": "Cystic plate separated",
+            "met": false,
+            "confidence": 0.413
+          },
+          "cvs_3": {
+            "id": "cvs_3",
+            "label": "Two and only two structures seen entering the gallbladder",
+            "short": "Two structures only",
+            "met": false,
+            "confidence": 0.563
+          }
+        },
+        "cvs_1": {
+          "met": false,
+          "confidence": 0.435
+        },
+        "cvs_2": {
+          "met": false,
+          "confidence": 0.413
+        },
+        "cvs_3": {
+          "met": false,
+          "confidence": 0.563
+        },
+        "all_met": false,
+        "overall_confidence": 0.47,
+        "threshold": 0.65
+      },
       "show_cvs_checklist": false,
       "clipper_alert_active": true
     }

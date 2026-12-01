@@ -147,6 +147,7 @@ class SafetyRulesEngine:
         active_phase_id: str,
         detected_tools: List[str],
         frame_signals: Optional[Dict[str, Any]] = None,
+        advance_frame: bool = True,
     ) -> Dict[str, Any]:
         """Automatically evaluate the 3 CVS criteria from frame and model signals."""
         signals = frame_signals or {}
@@ -156,7 +157,7 @@ class SafetyRulesEngine:
         cbd_track = signals.get("cbd_track") or {}
         explicit_scores = signals.get("cvs_scores") or {}
 
-        if active_phase_id in ("P2", "P3"):
+        if advance_frame and active_phase_id in ("P2", "P3"):
             self._dissection_frames += 1
 
         # Prior from phase progression (P1 has no CVS dissection yet)
@@ -206,7 +207,7 @@ class SafetyRulesEngine:
             else phase_gate * (0.58 * c3_visual + 0.25 * cbd_support + 0.10 * grasper_p + min(0.12, progress_boost))
         )
         if cbd_status == "uncertain" and "cvs_3" not in explicit_scores:
-            raw_c3 *= 0.65
+            raw_c3 *= 0.88
 
         raw_map = {"cvs_1": raw_c1, "cvs_2": raw_c2, "cvs_3": raw_c3}
         smoothed_scores: Dict[str, float] = {}
@@ -312,13 +313,19 @@ class SafetyRulesEngine:
         predicted_phase_id: str,
         detected_tools: List[str],
         frame_signals: Optional[Dict[str, Any]] = None,
+        advance_frame: bool = True,
     ) -> Dict[str, Any]:
         """Evaluate active safety gates, automated CVS, & alerts for the current surgical state."""
         active_phase_id = self.manual_phase_override or predicted_phase_id
         phase_changed = active_phase_id != self.last_phase_id
         self.last_phase_id = active_phase_id
 
-        automated_cvs = self.evaluate_automated_cvs(active_phase_id, detected_tools, frame_signals=frame_signals)
+        automated_cvs = self.evaluate_automated_cvs(
+            active_phase_id,
+            detected_tools,
+            frame_signals=frame_signals,
+            advance_frame=advance_frame,
+        )
 
         newly_auto_verified_cvs: List[str] = []
         if frame_signals is not None:

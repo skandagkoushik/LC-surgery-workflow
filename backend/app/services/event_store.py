@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import json
 import sqlite3
+from contextlib import closing
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -47,22 +48,22 @@ class EventStore:
         self._load_existing_memory()
 
     def _init_db(self) -> None:
-        with sqlite3.connect(self.db_path) as conn:
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS events (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    timestamp TEXT NOT NULL,
-                    case_id TEXT NOT NULL,
-                    frame_idx INTEGER NOT NULL,
-                    phase_id TEXT NOT NULL,
-                    event_type TEXT NOT NULL,
-                    actor TEXT NOT NULL,
-                    details TEXT NOT NULL
+        with closing(sqlite3.connect(self.db_path)) as conn:
+            with conn:
+                conn.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS events (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        timestamp TEXT NOT NULL,
+                        case_id TEXT NOT NULL,
+                        frame_idx INTEGER NOT NULL,
+                        phase_id TEXT NOT NULL,
+                        event_type TEXT NOT NULL,
+                        actor TEXT NOT NULL,
+                        details TEXT NOT NULL
+                    )
+                    """
                 )
-                """
-            )
-            conn.commit()
 
     def _load_existing_memory(self) -> None:
         if self.json_path.exists():
@@ -138,16 +139,16 @@ class EventStore:
             "actor": actor,
             "details": payload,
         }
-        with sqlite3.connect(self.db_path) as conn:
-            cur = conn.execute(
-                """
-                INSERT INTO events (timestamp, case_id, frame_idx, phase_id, event_type, actor, details)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-                """,
-                (ts_iso, case_id, frame_idx, phase_id, event_type, actor, json.dumps(payload)),
-            )
-            record["id"] = cur.lastrowid
-            conn.commit()
+        with closing(sqlite3.connect(self.db_path)) as conn:
+            with conn:
+                cur = conn.execute(
+                    """
+                    INSERT INTO events (timestamp, case_id, frame_idx, phase_id, event_type, actor, details)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (ts_iso, case_id, frame_idx, phase_id, event_type, actor, json.dumps(payload)),
+                )
+                record["id"] = cur.lastrowid
 
         with self.jsonl_path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(record) + "\n")
@@ -208,7 +209,7 @@ class EventStore:
         query += " ORDER BY id DESC LIMIT ?"
         params.append(limit)
 
-        with sqlite3.connect(self.db_path) as conn:
+        with closing(sqlite3.connect(self.db_path)) as conn:
             rows = conn.execute(query, params).fetchall()
 
         out: List[Dict[str, Any]] = []
@@ -235,9 +236,9 @@ class EventStore:
         return out
 
     def clear(self) -> None:
-        with sqlite3.connect(self.db_path) as conn:
-            conn.execute("DELETE FROM events")
-            conn.commit()
+        with closing(sqlite3.connect(self.db_path)) as conn:
+            with conn:
+                conn.execute("DELETE FROM events")
         for path in (self.jsonl_path, self.json_path, self.csv_path):
             if path.exists():
                 path.unlink()

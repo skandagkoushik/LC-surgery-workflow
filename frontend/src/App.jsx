@@ -48,6 +48,15 @@ export default function App() {
     wsRef.current = ws;
     ws.onmessage = (msg) => {
       const next = JSON.parse(msg.data);
+      if (next?.event === "CHECKLIST_OVERRIDDEN_ACK") {
+        fetch(`${API_BASE}/api/events?limit=40`)
+          .then((r) => r.json())
+          .then((d) => setEvents(d.events || []));
+        return;
+      }
+      if (!next || typeof next !== "object" || !("rules" in next)) {
+        return;
+      }
       setState(next);
       fetch(`${API_BASE}/api/events?limit=40`)
         .then((r) => r.json())

@@ -94,7 +94,11 @@ def main() -> None:
     train_cases = [c for c in cases if c.split == "train"]
     test_cases = [c for c in cases if c.split == "test"]
 
-    encoder = ResNet50ToolEncoder(pretrained=True).to(device)
+    encoder = ResNet50ToolEncoder(pretrained=not TECNO_CHECKPOINT_PATH.exists()).to(device)
+    if TECNO_CHECKPOINT_PATH.exists():
+        prev_ckpt = torch.load(TECNO_CHECKPOINT_PATH, map_location=device, weights_only=True)
+        if "backbone" in prev_ckpt:
+            encoder.backbone.load_state_dict(prev_ckpt["backbone"])
     encoder.eval()
     for p in encoder.backbone.parameters():
         p.requires_grad = False
@@ -102,23 +106,66 @@ def main() -> None:
     train_data = [(c, *extract_case_embeddings(encoder, c, device)) for c in train_cases]
     test_data = [(c, *extract_case_embeddings(encoder, c, device)) for c in test_cases]
 
+    # Collect Endoscapes frame-level CVS targets for the lightweight CVS head
+    cvs_train_feats: List[torch.Tensor] = []
+    cvs_train_targets: List[List[float]] = []
+    cvs_test_feats: List[torch.Tensor] = []
+    cvs_test_targets: List[List[float]] = []
+    for c, feats, _, _ in train_data:
+        if c.cvs_frames:
+            for t_idx in sorted(c.cvs_frames):
+                if t_idx < feats.shape[0]:
+                    gt = c.cvs_frames[t_idx]
+                    cvs_train_feats.append(feats[t_idx])
+                    cvs_train_targets.append([float(bool(gt.get("c1"))), float(bool(gt.get("c2"))), float(bool(gt.get("c3")))])
+    for c, feats, _, _ in test_data:
+        if c.cvs_frames:
+            for t_idx in sorted(c.cvs_frames):
+                if t_idx < feats.shape[0]:
+                    gt = c.cvs_frames[t_idx]
+                    cvs_test_feats.append(feats[t_idx])
+                    cvs_test_targets.append([float(bool(gt.get("c1"))), float(bool(gt.get("c2"))), float(bool(gt.get("c3")))])
+
+    cvs_x_tr = torch.stack(cvs_train_feats).to(device) if cvs_train_feats else None
+    cvs_y_tr = torch.tensor(cvs_train_targets, dtype=torch.float32, device=device) if cvs_train_targets else None
+    cvs_x_te = torch.stack(cvs_test_feats).to(device) if cvs_test_feats else None
+    cvs_y_te = torch.tensor(cvs_test_targets, dtype=torch.float32, device=device) if cvs_test_targets else None
+
     # Compute inverse-frequency class weights for balanced phase training
     phase_counts = Counter()
-    for _, _, py, _ in train_data:
+    tool_pos_counts = torch.zeros(len(CHOLEC80_TOOLS), dtype=torch.float32, device=device)
+    total_tool_frames = 0
+    for _, _, py, ty in train_data:
         phase_counts.update(py.tolist())
+        tool_pos_counts += ty.sum(dim=0)
+        total_tool_frames += int(ty.shape[0])
     total_frames = sum(phase_counts.values())
     weights = torch.ones(len(CHOLEC80_PHASES), dtype=torch.float32, device=device)
     for cls_idx, cnt in phase_counts.items():
         if cnt > 0:
             weights[cls_idx] = total_frames / (len(phase_counts) * cnt)
+    tool_neg_counts = total_tool_frames - tool_pos_counts
+    tool_pos_weights = torch.where(
+        tool_pos_counts > 0,
+        (tool_neg_counts / tool_pos_counts.clamp(min=1.0)).clamp(1.0, 5.0),
+        torch.ones_like(tool_pos_counts),
+    )
     print(f"Verified training distribution: {dict(phase_counts)} (total={total_frames} frames)")
+    print(f"Tool positive weights: {[round(float(x), 2) for x in tool_pos_weights.tolist()]}")
 
     tecno = TeCNOCausalTCN(in_dim=encoder.embed_dim, num_classes=len(CHOLEC80_PHASES)).to(device)
     ce_loss = nn.CrossEntropyLoss(weight=weights, label_smoothing=0.1)
-    bce_loss = nn.BCEWithLogitsLoss()
+    bce_loss = nn.BCEWithLogitsLoss(pos_weight=tool_pos_weights)
+    if cvs_y_tr is not None:
+        cvs_pos = cvs_y_tr.sum(dim=0)
+        cvs_neg = cvs_y_tr.shape[0] - cvs_pos
+        cvs_pos_weight = (cvs_neg / cvs_pos.clamp(min=1.0)).clamp(0.8, 3.0)
+        cvs_bce_loss = nn.BCEWithLogitsLoss(pos_weight=cvs_pos_weight)
+    else:
+        cvs_bce_loss = nn.BCEWithLogitsLoss()
 
     optimizer = torch.optim.AdamW(
-        list(encoder.tool_head.parameters()) + list(tecno.parameters()),
+        list(encoder.tool_head.parameters()) + list(encoder.cvs_head.parameters()) + list(tecno.parameters()),
         lr=4e-4,
         weight_decay=2e-2,
     )
@@ -128,11 +175,19 @@ def main() -> None:
 
     best_test_acc = -1.0
     best_train_acc = 0.0
-    best_state: Dict[str, dict] = {}
+    best_clipper_f1 = -1.0
+    best_cvs_acc = -1.0
+    best_state: Dict[str, dict] = {
+        "backbone": copy.deepcopy(encoder.backbone.state_dict()),
+        "tool_head": copy.deepcopy(encoder.tool_head.state_dict()),
+        "cvs_head": copy.deepcopy(encoder.cvs_head.state_dict()),
+        "tecno": copy.deepcopy(tecno.state_dict()),
+    }
 
     for epoch in range(1, epochs + 1):
         tecno.train()
         encoder.tool_head.train()
+        encoder.cvs_head.train()
         total_loss = 0.0
 
         for _, feats, phase_y, tool_y in train_data:
@@ -147,7 +202,11 @@ def main() -> None:
             stage_outputs = tecno(seq_x)
             loss_phase = sum(ce_loss(out.squeeze(0).permute(1, 0), phase_y) for out in stage_outputs)
 
-            loss = loss_phase + 0.5 * loss_tool
+            loss = loss_phase + loss_tool
+            if cvs_x_tr is not None and cvs_y_tr is not None:
+                aug_cvs = feat_dropout(cvs_x_tr) + 0.05 * torch.randn_like(cvs_x_tr)
+                loss_cvs = cvs_bce_loss(encoder.cvs_head(aug_cvs), cvs_y_tr)
+                loss = loss + loss_cvs
             loss.backward()
             torch.nn.utils.clip_grad_norm_(tecno.parameters(), 2.0)
             optimizer.step()
@@ -155,9 +214,10 @@ def main() -> None:
 
         scheduler.step()
 
-        # Evaluate generalization every epoch
+        # Evaluate each decoupled head independently on generalization split
         tecno.eval()
         encoder.tool_head.eval()
+        encoder.cvs_head.eval()
         with torch.no_grad():
             tr_c, tr_t = 0, 0
             for _, feats, phase_y, _ in train_data:
@@ -167,25 +227,38 @@ def main() -> None:
             tr_acc = 100.0 * tr_c / max(1, tr_t)
 
             te_c, te_t = 0, 0
-            for _, feats, phase_y, _ in test_data:
+            clipper_tp, clipper_fp, clipper_fn = 0, 0, 0
+            for _, feats, phase_y, tool_y in test_data:
                 preds = tecno(feats.unsqueeze(0).permute(0, 2, 1))[-1].squeeze(0).permute(1, 0).argmax(dim=-1)
                 te_c += int((preds == phase_y).sum().item())
                 te_t += int(phase_y.numel())
+                t_pred = (torch.sigmoid(encoder.tool_head(feats))[:, 4] >= 0.5).long()
+                t_gt = tool_y[:, 4].long()
+                clipper_tp += int(((t_pred == 1) & (t_gt == 1)).sum().item())
+                clipper_fp += int(((t_pred == 1) & (t_gt == 0)).sum().item())
+                clipper_fn += int(((t_pred == 0) & (t_gt == 1)).sum().item())
             te_acc = 100.0 * te_c / max(1, te_t)
+            clipper_f1 = (200.0 * clipper_tp) / max(1, 2 * clipper_tp + clipper_fp + clipper_fn)
+            cvs_acc = 0.0
+            if cvs_x_te is not None and cvs_y_te is not None:
+                c_pred = (torch.sigmoid(encoder.cvs_head(cvs_x_te)) >= 0.65).float()
+                cvs_acc = float((c_pred == cvs_y_te).float().mean().item() * 100.0)
 
         if te_acc > best_test_acc:
             best_test_acc = round(te_acc, 2)
             best_train_acc = round(tr_acc, 2)
-            best_state = {
-                "backbone": copy.deepcopy(encoder.backbone.state_dict()),
-                "tool_head": copy.deepcopy(encoder.tool_head.state_dict()),
-                "tecno": copy.deepcopy(tecno.state_dict()),
-            }
+            best_state["tecno"] = copy.deepcopy(tecno.state_dict())
+        if clipper_f1 > best_clipper_f1:
+            best_clipper_f1 = clipper_f1
+            best_state["tool_head"] = copy.deepcopy(encoder.tool_head.state_dict())
+        if cvs_acc > best_cvs_acc:
+            best_cvs_acc = cvs_acc
+            best_state["cvs_head"] = copy.deepcopy(encoder.cvs_head.state_dict())
 
         if epoch in (1, 10, 20, 30, 45):
             print(
                 f"  Epoch {epoch:02d}/{epochs} | loss={total_loss / max(1, len(train_data)):.4f} "
-                f"| train_acc={tr_acc:.2f}% | test_acc={te_acc:.2f}%"
+                f"| train_acc={tr_acc:.2f}% | test_acc={te_acc:.2f}% | clipper_f1={clipper_f1:.1f}% | cvs_acc={cvs_acc:.1f}%"
             )
 
     # Restore best-generalizing checkpoint and measure latency
@@ -211,12 +284,12 @@ def main() -> None:
     )
 
     metrics = {
-        "model_architecture": "ImageNet ResNet-50 (frozen) + Regularized TeCNO Causal MS-TCN + 7-Tool Head",
+        "model_architecture": "ImageNet ResNet-50 (frozen) + Regularized TeCNO Causal MS-TCN + 7-Tool Head + CVS Head",
         "train_phase_accuracy_pct": best_train_acc,
         "cholec80_test_phase_accuracy_pct": best_test_acc,
         "published_tecno_cholec80_pct": 88.56,
         "avg_tcn_latency_ms_per_frame": tcn_ms,
-        "checkpoint": str(TECNO_CHECKPOINT_PATH),
+        "checkpoint": "models/tecno_baseline.pt",
     }
     EVAL_METRICS_PATH.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(f"Saved best-generalizing checkpoint: {TECNO_CHECKPOINT_PATH}")

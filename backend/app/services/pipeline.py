@@ -42,6 +42,7 @@ class SurgicalSafetyPipeline:
             in_dim=self.encoder.embed_dim,
             num_classes=len(CHOLEC80_PHASES),
         ).to(self.device)
+        self._has_cvs_head: bool = False
         self._load_checkpoint()
         self.encoder.eval()
         self.tecno.eval()
@@ -68,6 +69,7 @@ class SurgicalSafetyPipeline:
         self._active_phase_id_for_timer: str = CHOLEC80_PHASES[0]["id"]
         self._active_phase_entry_frame: int = 0
         self._last_visual_cues: Dict[str, float] = {}
+        self._last_cvs_scores: Optional[Dict[str, float]] = None
         self.latest_mjpeg_bytes: bytes = b""
         self._frame_seq: int = 0
         self._frame_event = asyncio.Event()
@@ -81,6 +83,9 @@ class SurgicalSafetyPipeline:
             if "backbone" in ckpt:
                 self.encoder.backbone.load_state_dict(ckpt["backbone"])
             self.encoder.tool_head.load_state_dict(ckpt["tool_head"])
+            if "cvs_head" in ckpt:
+                self.encoder.cvs_head.load_state_dict(ckpt["cvs_head"])
+                self._has_cvs_head = True
             self.tecno.load_state_dict(ckpt["tecno"])
             logger.info("Loaded fine-tuned open-source ResNet-50 + TeCNO checkpoint from %s", TECNO_CHECKPOINT_PATH)
         else:
@@ -134,12 +139,15 @@ class SurgicalSafetyPipeline:
         else:
             cystic_plate_separation = 0.0
 
-        # 3) Two-structures-only signal in Calot pedicle band
+        # 3) Two-structures-only signal in Calot pedicle band (1D smoothed edge profile)
         band_gray = gray[int(h * 0.42) : int(h * 0.76), int(w * 0.30) : int(w * 0.70)]
         if band_gray.size > 0:
             gx = np.abs(cv2.Sobel(band_gray, cv2.CV_32F, 1, 0, ksize=3))
             col_profile = gx.mean(axis=0)
-            thresh = float(col_profile.mean() + 0.6 * col_profile.std())
+            if len(col_profile) >= 7:
+                kernel = np.ones(7, dtype=np.float32) / 7.0
+                col_profile = np.convolve(col_profile, kernel, mode="same")
+            thresh = float(col_profile.mean() + 0.5 * col_profile.std())
             # Count distinct peak clusters across horizontal scan
             above = col_profile > thresh
             transitions = int(np.sum((~above[:-1]) & above[1:])) + (1 if above[0] else 0)
@@ -149,8 +157,8 @@ class SurgicalSafetyPipeline:
             elif transitions in (1, 5):
                 structure_match = 0.50
             else:
-                structure_match = 0.20
-            profile_contrast = min(1.0, float(col_profile.max()) / 35.0)
+                structure_match = 0.25
+            profile_contrast = min(1.0, float(col_profile.max()) / 30.0)
             two_structures_score = float(np.clip(0.65 * structure_match + 0.35 * profile_contrast, 0.0, 1.0))
         else:
             two_structures_score = 0.0
@@ -205,6 +213,7 @@ class SurgicalSafetyPipeline:
         self._active_phase_id_for_timer = CHOLEC80_PHASES[0]["id"]
         self._active_phase_entry_frame = 0
         self._last_visual_cues = {}
+        self._last_cvs_scores = None
 
     async def start_case(self, case_id: str, speed: float = 1.0) -> Dict[str, Any]:
         await self.stop()
@@ -332,15 +341,24 @@ class SurgicalSafetyPipeline:
         # Automated CVS + Rules evaluation
         visual_cues = self._extract_frame_cvs_cues(frame_bgr)
         self._last_visual_cues = visual_cues
+        frame_signals: Dict[str, Any] = {
+            "frame_visual_cues": visual_cues,
+            "phase_probabilities": phase_probabilities,
+            "tool_probabilities": tool_probabilities,
+            "cbd_track": cbd_payload,
+        }
+        if self._has_cvs_head:
+            cvs_probs = torch.sigmoid(self.encoder.forward_cvs(feats)).squeeze(0).tolist()
+            frame_signals["cvs_scores"] = {
+                "cvs_1": round(float(cvs_probs[0]), 3),
+                "cvs_2": round(float(cvs_probs[1]), 3),
+                "cvs_3": round(float(cvs_probs[2]), 3),
+            }
+        self._last_cvs_scores = frame_signals.get("cvs_scores")
         rules_state = self.rules.evaluate(
             pred_phase["id"],
             detected_tools,
-            frame_signals={
-                "frame_visual_cues": visual_cues,
-                "phase_probabilities": phase_probabilities,
-                "tool_probabilities": tool_probabilities,
-                "cbd_track": cbd_payload,
-            },
+            frame_signals=frame_signals,
         )
         active_phase_id = rules_state["active_phase_id"]
         active_phase = next(
@@ -496,11 +514,12 @@ class SurgicalSafetyPipeline:
                 "phase_probabilities": self.latest_state.get("phase_probabilities", {}),
                 "tool_probabilities": self.latest_state.get("tool_probabilities", {}),
                 "cbd_track": self.latest_state.get("cbd_tracking", {}),
+                **({"cvs_scores": self._last_cvs_scores} if self._last_cvs_scores else {}),
             }
             if self._last_visual_cues
             else None
         )
-        rules_state = self.rules.evaluate(pred_id, tools, frame_signals=frame_signals)
+        rules_state = self.rules.evaluate(pred_id, tools, frame_signals=frame_signals, advance_frame=False)
         self.latest_state["rules"] = rules_state
         self.latest_state["automated_cvs"] = rules_state["automated_cvs"]
         active_id = rules_state["active_phase_id"]

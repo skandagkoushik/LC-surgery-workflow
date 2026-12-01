@@ -102,7 +102,12 @@ def discover_cases(base_dir: Optional[Path] = None) -> List[SurgicalCase]:
 
         if not videos_dir.exists():
             continue
-        for video_path in sorted(videos_dir.glob("*.mp4")):
+        video_exts = {".mp4", ".avi", ".mov", ".mkv", ".webm"}
+        video_paths = [
+            p for p in sorted(videos_dir.iterdir())
+            if p.is_file() and p.suffix.lower() in video_exts
+        ]
+        for video_path in video_paths:
             case_id = video_path.stem
             phase_file = phase_dir / f"{case_id}-phase.txt"
             tool_file = tool_dir / f"{case_id}-tool.txt"

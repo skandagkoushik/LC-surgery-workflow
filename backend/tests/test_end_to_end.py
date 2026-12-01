@@ -187,7 +187,15 @@ def test_automated_cvs_and_override_audit_log(tmp_path: Path) -> None:
     assert store.csv_path.exists()
 
 
-def test_fastapi_endpoints() -> None:
+def test_fastapi_endpoints(tmp_path: Path) -> None:
+    from app.main import pipeline as app_pipeline
+
+    orig_events = app_pipeline.events
+    app_pipeline.events = EventStore(
+        db_path=tmp_path / "events.db",
+        jsonl_path=tmp_path / "events.jsonl",
+    )
+
     async def _run() -> None:
         transport = httpx.ASGITransport(app=app)
         async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
@@ -232,7 +240,11 @@ def test_fastapi_endpoints() -> None:
             assert r_events.status_code == 200
             assert len(r_events.json()["events"]) >= 1
 
-    asyncio.run(_run())
+    try:
+        asyncio.run(_run())
+    finally:
+        app_pipeline.events = orig_events
+        app_pipeline.reset_temporal_state()
 
 
 if __name__ == "__main__":
@@ -243,5 +255,5 @@ if __name__ == "__main__":
     test_cbd_tracker_anchor_smoothing_and_uncertainty()
     test_phase_anti_flicker_smoothing_and_elapsed()
     test_automated_cvs_and_override_audit_log(Path(".pytest_tmp"))
-    test_fastapi_endpoints()
+    test_fastapi_endpoints(Path(".pytest_tmp"))
     print("ALL 8 END-TO-END TESTS PASSED!")
