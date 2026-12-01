@@ -1,0 +1,462 @@
+{
+  "case_id": "cholecseg8k_video37",
+  "dataset": "cholecseg8k",
+  "accuracy_pct": 80.0,
+  "frames": [
+    {
+      "sec_idx": 0,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.651,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "tracking",
+      "cbd_confidence": 0.92,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 1,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.713,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "tracking",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 2,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.797,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "tracking",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 3,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.828,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 4,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.858,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "occluded",
+      "cbd_confidence": 0.0,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 5,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.868,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.8,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 6,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.875,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 7,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.875,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 8,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.789,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 9,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.764,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.75,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 10,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.707,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "occluded",
+      "cbd_confidence": 0.0,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 11,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.677,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.67,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 12,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.632,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 13,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.612,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 14,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.594,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 15,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.587,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 16,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.462,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 17,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.396,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 18,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.353,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 19,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.348,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 20,
+      "gt_phase": "P2",
+      "predicted_phase": "P3",
+      "confidence": 0.354,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 21,
+      "gt_phase": "P3",
+      "predicted_phase": "P3",
+      "confidence": 0.362,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 22,
+      "gt_phase": "P3",
+      "predicted_phase": "P3",
+      "confidence": 0.374,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 23,
+      "gt_phase": "P3",
+      "predicted_phase": "P3",
+      "confidence": 0.372,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 24,
+      "gt_phase": "P3",
+      "predicted_phase": "P3",
+      "confidence": 0.367,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 25,
+      "gt_phase": "P3",
+      "predicted_phase": "P3",
+      "confidence": 0.371,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 26,
+      "gt_phase": "P3",
+      "predicted_phase": "P3",
+      "confidence": 0.377,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 27,
+      "gt_phase": "P3",
+      "predicted_phase": "P3",
+      "confidence": 0.376,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 28,
+      "gt_phase": "P3",
+      "predicted_phase": "P3",
+      "confidence": 0.38,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 29,
+      "gt_phase": "P4",
+      "predicted_phase": "P3",
+      "confidence": 0.384,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 30,
+      "gt_phase": "P4",
+      "predicted_phase": "P3",
+      "confidence": 0.382,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 31,
+      "gt_phase": "P4",
+      "predicted_phase": "P3",
+      "confidence": 0.38,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 32,
+      "gt_phase": "P4",
+      "predicted_phase": "P3",
+      "confidence": 0.377,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 33,
+      "gt_phase": "P4",
+      "predicted_phase": "P3",
+      "confidence": 0.381,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    },
+    {
+      "sec_idx": 34,
+      "gt_phase": "P4",
+      "predicted_phase": "P3",
+      "confidence": 0.378,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": true
+    }
+  ]
+}

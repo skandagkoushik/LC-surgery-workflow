@@ -1,13 +1,13 @@
 {
-  "model_architecture": "Open-Source ResNet-50 (fine-tuned layer4) + TeCNO Causal MS-TCN",
-  "train_phase_accuracy_pct": 100.0,
-  "cholec80_test_phase_accuracy_pct": 53.57,
+  "model_architecture": "ImageNet ResNet-50 (frozen) + Regularized TeCNO Causal MS-TCN + 7-Tool Head",
+  "train_phase_accuracy_pct": 70.0,
+  "cholec80_test_phase_accuracy_pct": 72.82,
   "published_tecno_cholec80_pct": 88.56,
-  "avg_tcn_latency_ms_per_frame": 0.52,
+  "avg_tcn_latency_ms_per_frame": 0.11,
   "checkpoint": "C:\\Users\\skand\\.gemini\\antigravity\\scratch\\alpha-surgical-safety\\models\\tecno_baseline.pt",
   "heichole_external_phase_accuracy_pct": 0.0,
-  "generalization_drop_pct": 53.57,
-  "gate_timing_cvs_before_clipper_pct": 100.0,
-  "false_alerts_per_safe_video": 0.0,
-  "avg_end_to_end_latency_ms_per_frame": 32.99
+  "generalization_drop_pct": 72.82,
+  "gate_timing_cvs_before_clipper_pct": 0.0,
+  "false_alerts_per_safe_video": 1.0,
+  "avg_end_to_end_latency_ms_per_frame": 28.32
 }

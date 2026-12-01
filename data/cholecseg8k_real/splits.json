@@ -1,0 +1,19 @@
+{
+  "cholecseg8k_video01": "train",
+  "cholecseg8k_video09": "train",
+  "cholecseg8k_video12": "train",
+  "cholecseg8k_video17": "train",
+  "cholecseg8k_video18": "train",
+  "cholecseg8k_video20": "train",
+  "cholecseg8k_video24": "train",
+  "cholecseg8k_video25": "train",
+  "cholecseg8k_video26": "train",
+  "cholecseg8k_video27": "train",
+  "cholecseg8k_video28": "train",
+  "cholecseg8k_video35": "train",
+  "cholecseg8k_video37": "test",
+  "cholecseg8k_video43": "test",
+  "cholecseg8k_video48": "test",
+  "cholecseg8k_video52": "test",
+  "cholecseg8k_video55": "test"
+}

@@ -1,0 +1,171 @@
+{
+  "case_id": "endoscapes_vid189",
+  "dataset": "endoscapes2023",
+  "split": "test",
+  "frames": [
+    {
+      "frame_file": "frame_0000_P2.jpg",
+      "sec_idx": 0,
+      "phase_id": "P2",
+      "phase_name": "Calot triangle dissection",
+      "tools": [
+        "Grasper",
+        "Hook"
+      ],
+      "cvs": {
+        "c1": false,
+        "c2": false,
+        "c3": false
+      }
+    },
+    {
+      "frame_file": "frame_0001_P2.jpg",
+      "sec_idx": 1,
+      "phase_id": "P2",
+      "phase_name": "Calot triangle dissection",
+      "tools": [
+        "Grasper"
+      ],
+      "cvs": {
+        "c1": false,
+        "c2": false,
+        "c3": false
+      }
+    },
+    {
+      "frame_file": "frame_0002_P2.jpg",
+      "sec_idx": 2,
+      "phase_id": "P2",
+      "phase_name": "Calot triangle dissection",
+      "tools": [
+        "Grasper",
+        "Hook"
+      ],
+      "cvs": {
+        "c1": false,
+        "c2": false,
+        "c3": true
+      }
+    },
+    {
+      "frame_file": "frame_0003_P2.jpg",
+      "sec_idx": 3,
+      "phase_id": "P2",
+      "phase_name": "Calot triangle dissection",
+      "tools": [
+        "Grasper",
+        "Hook"
+      ],
+      "cvs": {
+        "c1": false,
+        "c2": false,
+        "c3": true
+      }
+    },
+    {
+      "frame_file": "frame_0004_P2.jpg",
+      "sec_idx": 4,
+      "phase_id": "P2",
+      "phase_name": "Calot triangle dissection",
+      "tools": [
+        "Grasper",
+        "Hook"
+      ],
+      "cvs": {
+        "c1": false,
+        "c2": false,
+        "c3": true
+      }
+    },
+    {
+      "frame_file": "frame_0005_P2.jpg",
+      "sec_idx": 5,
+      "phase_id": "P2",
+      "phase_name": "Calot triangle dissection",
+      "tools": [
+        "Grasper",
+        "Hook"
+      ],
+      "cvs": {
+        "c1": false,
+        "c2": false,
+        "c3": false
+      }
+    },
+    {
+      "frame_file": "frame_0006_P3.jpg",
+      "sec_idx": 6,
+      "phase_id": "P3",
+      "phase_name": "Clipping and cutting",
+      "tools": [
+        "Grasper",
+        "Clipper"
+      ],
+      "cvs": {
+        "c1": false,
+        "c2": false,
+        "c3": true
+      }
+    },
+    {
+      "frame_file": "frame_0007_P3.jpg",
+      "sec_idx": 7,
+      "phase_id": "P3",
+      "phase_name": "Clipping and cutting",
+      "tools": [
+        "Grasper",
+        "Clipper"
+      ],
+      "cvs": {
+        "c1": false,
+        "c2": false,
+        "c3": true
+      }
+    },
+    {
+      "frame_file": "frame_0008_P3.jpg",
+      "sec_idx": 8,
+      "phase_id": "P3",
+      "phase_name": "Clipping and cutting",
+      "tools": [
+        "Grasper",
+        "Clipper"
+      ],
+      "cvs": {
+        "c1": false,
+        "c2": false,
+        "c3": true
+      }
+    },
+    {
+      "frame_file": "frame_0009_P4.jpg",
+      "sec_idx": 9,
+      "phase_id": "P4",
+      "phase_name": "Gallbladder dissection",
+      "tools": [
+        "Grasper",
+        "Hook"
+      ],
+      "cvs": {
+        "c1": false,
+        "c2": false,
+        "c3": true
+      }
+    },
+    {
+      "frame_file": "frame_0010_P4.jpg",
+      "sec_idx": 10,
+      "phase_id": "P4",
+      "phase_name": "Gallbladder dissection",
+      "tools": [
+        "Grasper",
+        "Hook"
+      ],
+      "cvs": {
+        "c1": false,
+        "c2": false,
+        "c3": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "case_id": "endoscapes_vid189",
+  "dataset": "endoscapes2023",
+  "accuracy_pct": 54.55,
+  "frames": [
+    {
+      "sec_idx": 0,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.652,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "tracking",
+      "cbd_confidence": 0.92,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 1,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.715,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.38,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 2,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.8,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 3,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.836,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.5,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 4,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.866,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 5,
+      "gt_phase": "P2",
+      "predicted_phase": "P2",
+      "confidence": 0.878,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "occluded",
+      "cbd_confidence": 0.33,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 6,
+      "gt_phase": "P3",
+      "predicted_phase": "P2",
+      "confidence": 0.882,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.67,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 7,
+      "gt_phase": "P3",
+      "predicted_phase": "P2",
+      "confidence": 0.886,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "uncertain",
+      "cbd_confidence": 0.98,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 8,
+      "gt_phase": "P3",
+      "predicted_phase": "P2",
+      "confidence": 0.807,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "occluded",
+      "cbd_confidence": 0.5,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 9,
+      "gt_phase": "P4",
+      "predicted_phase": "P2",
+      "confidence": 0.754,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "occluded",
+      "cbd_confidence": 0.0,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    },
+    {
+      "sec_idx": 10,
+      "gt_phase": "P4",
+      "predicted_phase": "P2",
+      "confidence": 0.691,
+      "detected_tools": [
+        "Grasper"
+      ],
+      "cbd_status": "occluded",
+      "cbd_confidence": 0.5,
+      "show_cvs_checklist": true,
+      "clipper_alert_active": false
+    }
+  ]
+}
