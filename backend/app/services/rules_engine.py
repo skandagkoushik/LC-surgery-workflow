@@ -52,6 +52,9 @@ class SafetyRulesEngine:
         self.cvs_status: Dict[str, bool] = {
             c["id"]: False for c in self.pack.get("cvs_criteria", [])
         }
+        self.cvs_source: Dict[str, str] = {
+            c["id"]: "pending" for c in self.pack.get("cvs_criteria", [])
+        }
         self.closure_counts: Dict[str, bool] = {
             c["id"]: False for c in self.pack.get("closure_count_items", [])
         }
@@ -78,12 +81,14 @@ class SafetyRulesEngine:
     def set_cvs_criterion(self, criterion_id: str, confirmed: bool) -> None:
         if criterion_id in self.cvs_status:
             self.cvs_status[criterion_id] = confirmed
+            self.cvs_source[criterion_id] = "manual"
         if self.cvs_confirmed:
             self.clipper_alert_active = False
 
     def confirm_all_cvs(self) -> None:
         for k in self.cvs_status:
             self.cvs_status[k] = True
+            self.cvs_source[k] = "manual"
         self.clipper_alert_active = False
 
     def set_closure_count(self, item_id: str, confirmed: bool) -> None:
@@ -198,7 +203,7 @@ class SafetyRulesEngine:
         raw_c3 = (
             float(explicit_scores["cvs_3"])
             if "cvs_3" in explicit_scores
-            else phase_gate * (0.45 * c3_visual + 0.35 * cbd_support + 0.15 * grasper_p + progress_boost)
+            else phase_gate * (0.58 * c3_visual + 0.25 * cbd_support + 0.10 * grasper_p + min(0.12, progress_boost))
         )
         if cbd_status == "uncertain" and "cvs_3" not in explicit_scores:
             raw_c3 *= 0.65
@@ -315,6 +320,14 @@ class SafetyRulesEngine:
 
         automated_cvs = self.evaluate_automated_cvs(active_phase_id, detected_tools, frame_signals=frame_signals)
 
+        newly_auto_verified_cvs: List[str] = []
+        if frame_signals is not None:
+            for cid, entry in automated_cvs.get("criteria", {}).items():
+                if self.cvs_source.get(cid) != "manual" and entry.get("met") and not self.cvs_status.get(cid, False):
+                    self.cvs_status[cid] = True
+                    self.cvs_source[cid] = "auto"
+                    newly_auto_verified_cvs.append(cid)
+
         show_cvs_checklist = (active_phase_id == "P2") or (
             active_phase_id == "P3" and not self.cvs_confirmed
         )
@@ -339,8 +352,10 @@ class SafetyRulesEngine:
             "phase_changed": phase_changed,
             "cvs_confirmed": self.cvs_confirmed,
             "cvs_status": dict(self.cvs_status),
+            "cvs_source": dict(self.cvs_source),
             "cvs_criteria": self.pack.get("cvs_criteria", []),
             "automated_cvs": automated_cvs,
+            "newly_auto_verified_cvs": newly_auto_verified_cvs,
             "show_cvs_checklist": show_cvs_checklist,
             "clipper_alert_active": self.clipper_alert_active,
             "newly_triggered_alert": newly_triggered_alert,

@@ -143,7 +143,7 @@ def test_phase_anti_flicker_smoothing_and_elapsed() -> None:
 
 def test_automated_cvs_and_override_audit_log(tmp_path: Path) -> None:
     rules = SafetyRulesEngine()
-    auto = rules.evaluate(
+    eval_state = rules.evaluate(
         "P2",
         ["Grasper", "Hook"],
         frame_signals={
@@ -156,14 +156,20 @@ def test_automated_cvs_and_override_audit_log(tmp_path: Path) -> None:
             "tool_probabilities": {"Grasper": 0.95, "Hook": 0.90},
             "cbd_track": {"status": "tracking", "confidence": 0.91},
         },
-    )["automated_cvs"]
+    )
+    auto = eval_state["automated_cvs"]
     assert auto["cvs_1"]["met"] is True
     assert auto["cvs_1"]["confidence"] >= 0.65
     assert auto["cvs_3"]["met"] is False
+    # Automated CVS checklist auto-checks verified criteria while keeping unmet ones unverified
+    assert eval_state["cvs_status"]["cvs_1"] is True
+    assert eval_state["cvs_source"]["cvs_1"] == "auto"
+    assert eval_state["cvs_status"]["cvs_3"] is False
 
     store = EventStore(db_path=tmp_path / "events.db", jsonl_path=tmp_path / "events.jsonl")
     unverified = rules.get_unverified_checklist_items("cvs")
-    assert len(unverified) == 3
+    assert len(unverified) == 1
+    assert unverified[0]["id"] == "cvs_3"
 
     rec = store.log_checklist_override(
         case_id="case_test",

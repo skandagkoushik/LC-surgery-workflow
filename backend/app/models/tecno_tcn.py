@@ -138,14 +138,27 @@ class PhaseAntiFlickerSmoother:
             counts = Counter(self._vote_window)
             candidate_idx, candidate_votes = counts.most_common(1)[0]
             stable_votes = counts.get(self._stable_idx, 0)
+            cand_prob = float(self._ema_probs[candidate_idx].item())
+            stable_prob = float(self._ema_probs[self._stable_idx].item())
 
-            if candidate_idx != self._stable_idx and candidate_votes >= self.min_votes and candidate_votes > stable_votes:
-                cand_prob = float(self._ema_probs[candidate_idx].item())
-                stable_prob = float(self._ema_probs[self._stable_idx].item())
-                strong_consensus = candidate_votes >= max(self.min_votes, self.window_size - 1)
-                if cand_prob >= stable_prob + self.hysteresis_margin or strong_consensus:
-                    self._stable_idx = candidate_idx
-                    self._phase_entry_frame = frame_idx
+            majority_switch = (
+                candidate_idx != self._stable_idx
+                and candidate_votes >= self.min_votes
+                and candidate_votes > stable_votes
+                and (
+                    cand_prob >= stable_prob + self.hysteresis_margin
+                    or candidate_votes >= max(self.min_votes, self.window_size - 1)
+                )
+            )
+            collapse_switch = (
+                candidate_idx != self._stable_idx
+                and stable_prob < 0.45
+                and candidate_votes >= 2
+                and cand_prob >= stable_prob + self.hysteresis_margin
+            )
+            if majority_switch or collapse_switch:
+                self._stable_idx = candidate_idx
+                self._phase_entry_frame = frame_idx
 
         phase_conf = round(float(self._ema_probs[self._stable_idx].item()), 3)
         elapsed_seconds = round(max(0.0, float(frame_idx - self._phase_entry_frame)), 2)

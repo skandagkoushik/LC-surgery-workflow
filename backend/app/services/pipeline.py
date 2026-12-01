@@ -37,7 +37,7 @@ class SurgicalSafetyPipeline:
 
     def __init__(self) -> None:
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        self.encoder = ResNet50ToolEncoder(pretrained=True).to(self.device)
+        self.encoder = ResNet50ToolEncoder(pretrained=not TECNO_CHECKPOINT_PATH.exists()).to(self.device)
         self.tecno = TeCNOCausalTCN(
             in_dim=self.encoder.embed_dim,
             num_classes=len(CHOLEC80_PHASES),
@@ -174,6 +174,7 @@ class SurgicalSafetyPipeline:
             "predicted_phase": CHOLEC80_PHASES[0],
             "active_phase": CHOLEC80_PHASES[0],
             "current_phase": CHOLEC80_PHASES[0],
+            "phase_auto_evaluated": True,
             "phase_confidence": 0.0,
             "phase_elapsed_seconds": 0.0,
             "phase_probabilities": {p["id"]: 0.0 for p in CHOLEC80_PHASES},
@@ -371,6 +372,15 @@ class SurgicalSafetyPipeline:
                 actor="rules_engine",
                 details={"alert": "clipper_safety_alert", "tools": detected_tools},
             )
+        if rules_state.get("newly_auto_verified_cvs"):
+            self.events.log(
+                case_id,
+                frame_idx,
+                active_phase_id,
+                "automated_cvs_verified",
+                actor="automated_cvs",
+                details={"criteria_ids": rules_state["newly_auto_verified_cvs"]},
+            )
 
         frame_jpeg = annotate_and_encode_jpeg(
             frame_bgr,
@@ -389,6 +399,7 @@ class SurgicalSafetyPipeline:
             "predicted_phase": pred_phase,
             "active_phase": active_phase,
             "current_phase": active_phase,
+            "phase_auto_evaluated": not rules_state["manual_override_active"],
             "phase_confidence": pred_conf,
             "phase_elapsed_seconds": phase_elapsed_seconds,
             "phase_probabilities": phase_probabilities,

@@ -64,6 +64,7 @@ class CBDOriginTracker:
         self.reference_landmarks: Optional[np.ndarray] = None  # shape [K, 2]
         self.reference_keypoints: List[cv2.KeyPoint] = []
         self.reference_descriptors: Optional[np.ndarray] = None
+        self.reference_patch: Optional[np.ndarray] = None
         self.reference_scale_spread: float = 1.0
         self.frames_since_init: int = 0
         self.anchor_locked: bool = False
@@ -204,6 +205,7 @@ class CBDOriginTracker:
         self.reference_landmarks = landmarks
         self.reference_keypoints = kps
         self.reference_descriptors = desc
+        self.reference_patch = gray[y : y + bh, x : x + bw].copy()
         self.reference_scale_spread = max(1.0, spread)
         self.frames_since_init = 0
 
@@ -254,6 +256,24 @@ class CBDOriginTracker:
                 good_matches.append(pair[0])
 
         if len(good_matches) < 3:
+            # Template matching fallback against stored reference patch for 1 FPS pans
+            if self.reference_patch is not None and self.reference_patch.size > 0:
+                ph, pw = self.reference_patch.shape[:2]
+                gh, gw = gray.shape[:2]
+                sx, sy, sw, sh = search_roi
+                pad = 48
+                x0 = max(0, sx - pad)
+                y0 = max(0, sy - pad)
+                x1 = min(gw, sx + sw + pad)
+                y1 = min(gh, sy + sh + pad)
+                region = gray[y0:y1, x0:x1]
+                if region.shape[0] > ph and region.shape[1] > pw and float(region.std()) > 6.0:
+                    res = cv2.matchTemplate(region, self.reference_patch, cv2.TM_CCOEFF_NORMED)
+                    _, max_val, _, max_loc = cv2.minMaxLoc(res)
+                    if max_val >= 0.55:
+                        est_cx = float(x0 + max_loc[0] + pw / 2.0)
+                        est_cy = float(y0 + max_loc[1] + ph / 2.0)
+                        return (est_cx, est_cy), float(min(1.0, max_val)), 1.0
             return None, len(good_matches) / 8.0, 1.0
 
         src_pts = np.array([self.reference_keypoints[m.queryIdx].pt for m in good_matches], dtype=np.float32)
@@ -290,8 +310,8 @@ class CBDOriginTracker:
             gray,
             self.points,
             None,
-            winSize=(15, 15),
-            maxLevel=2,
+            winSize=(25, 25),
+            maxLevel=3,
         )
         if next_pts is None or st_fwd is None:
             return None, 0.0, None
@@ -301,8 +321,8 @@ class CBDOriginTracker:
             self.prev_gray,
             next_pts,
             None,
-            winSize=(15, 15),
-            maxLevel=2,
+            winSize=(25, 25),
+            maxLevel=3,
         )
         if back_pts is None or st_bwd is None:
             return None, 0.0, None

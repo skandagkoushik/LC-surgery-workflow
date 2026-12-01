@@ -107,6 +107,33 @@ export default function App() {
     fetchMeta();
   };
 
+  const overrideChecklist = async () => {
+    const reason = window.prompt(
+      "Enter clinical reason for overriding unverified CVS checklist items:",
+      "Surgeon clinical judgement override"
+    );
+    if (reason === null) return;
+    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+      wsRef.current.send(
+        JSON.stringify({
+          event: "CHECKLIST_OVERRIDDEN",
+          checklist_type: "cvs",
+          reason,
+          actor: "surgeon",
+        })
+      );
+      return;
+    }
+    const res = await fetch(`${API_BASE}/api/action/checklist_override`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ checklist_type: "cvs", reason, actor: "surgeon" }),
+    });
+    const data = await res.json();
+    if (data.state) setState(data.state);
+    fetchMeta();
+  };
+
   const handleAlert = async (action) => {
     const reason =
       action === "override"
@@ -175,6 +202,9 @@ export default function App() {
 
   const rules = state.rules || {};
   const phases = state.phases_catalog || [];
+  const currentPhase = state.current_phase || state.active_phase || {};
+  const cbd = state.cbd_tracking || state.cbd_track || {};
+  const autoCvs = state.automated_cvs || rules.automated_cvs || {};
 
   return (
     <div className="app-shell">
@@ -226,19 +256,22 @@ export default function App() {
         </div>
       </div>
 
-      {/* 7-Phase Surgical Ribbon */}
+      {/* 7-Phase Surgical Ribbon (Auto-Evaluated) */}
       <div className="phase-ribbon">
         {phases.map((p) => {
-          const isActive = state.active_phase?.id === p.id;
+          const isActive = currentPhase?.id === p.id;
           const isGate = p.id === "P2" || p.id === "P7";
+          const probPct = Math.round((state.phase_probabilities?.[p.id] || 0) * 100);
           return (
             <div
               key={p.id}
               className={`phase-pill ${isActive ? "active" : ""} ${isGate ? "gate" : ""}`}
               onClick={() => overridePhase(isActive && rules.manual_override_active ? null : p.id)}
-              title="Click to manually override active phase"
+              title="Auto-identified by TeCNO; click to manually override active phase"
             >
-              <div className="pid">{p.id}</div>
+              <div className="pid">
+                {p.id} · {probPct}%
+              </div>
               <div className="pname">{p.name}</div>
             </div>
           );
@@ -274,8 +307,9 @@ export default function App() {
                 Live Laparoscope Feed · Frame {state.frame_idx}/{state.total_frames || "-"}
               </span>
               <span className="badge">
-                {state.active_phase?.id} ({Math.round((state.phase_confidence || 0) * 100)}% conf) ·{" "}
-                {state.latency_ms} ms
+                {rules.manual_override_active ? "MANUAL" : "AUTO"} · {currentPhase?.id}{" "}
+                {currentPhase?.name} ({Math.round((state.phase_confidence || 0) * 100)}% conf ·{" "}
+                {Math.round(state.phase_elapsed_seconds || 0)}s) · {state.latency_ms} ms
               </span>
             </h2>
             <div className="video-frame">
@@ -291,11 +325,12 @@ export default function App() {
               )}
             </div>
             <div className="badge-row">
-              <span className="badge">
-                CBD Track: {state.cbd_track?.status} ({state.cbd_track?.confidence})
+              <span className={`badge ${cbd.status === "uncertain" ? "clipper" : "tool"}`}>
+                CBD Track: {cbd.status} ({cbd.confidence})
+                {cbd.bbox ? ` · bbox [${cbd.bbox.join(", ")}]` : ""}
               </span>
-              {state.cbd_track?.warning && (
-                <span className="badge clipper">{state.cbd_track.warning}</span>
+              {cbd.warning && (
+                <span className="badge clipper">{cbd.warning}</span>
               )}
               {(state.detected_tools || []).map((t) => (
                 <span key={t} className={`badge ${t === "Clipper" ? "clipper" : "tool"}`}>
@@ -332,31 +367,48 @@ export default function App() {
         </div>
 
         <div>
-          {/* CVS Checklist Gate */}
+          {/* Automated CVS Checklist Gate */}
           <div className="card">
             <h2>
-              <span>Critical View of Safety (CVS) Gate</span>
+              <span>Critical View of Safety (CVS) Gate · Auto</span>
               <span className="badge">
-                {rules.cvs_confirmed ? "CONFIRMED" : rules.show_cvs_checklist ? "ACTIVE" : "STANDBY"}
+                {rules.cvs_confirmed
+                  ? "CONFIRMED"
+                  : rules.show_cvs_checklist
+                  ? `ACTIVE (${Math.round((autoCvs.overall_confidence || 0) * 100)}%)`
+                  : `STANDBY (${Math.round((autoCvs.overall_confidence || 0) * 100)}%)`}
               </span>
             </h2>
             {(rules.cvs_criteria || []).map((c) => {
               const checked = Boolean(rules.cvs_status?.[c.id]);
+              const autoEntry = autoCvs.criteria?.[c.id] || autoCvs[c.id] || {};
+              const autoPct = Math.round((autoEntry.confidence || 0) * 100);
+              const source = rules.cvs_source?.[c.id] || (checked ? "manual" : "pending");
               return (
-                <label key={c.id} className="checklist-item">
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={(e) => toggleCvs(c.id, e.target.checked)}
-                  />
-                  <span>{c.label}</span>
+                <label key={c.id} className="checklist-item" style={{ justifyContent: "space-between" }}>
+                  <span style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={(e) => toggleCvs(c.id, e.target.checked)}
+                    />
+                    <span>{c.label}</span>
+                  </span>
+                  <span className={`badge ${checked ? "tool" : ""}`}>
+                    {source === "auto" ? "AUTO" : source === "manual" ? "MANUAL" : "PENDING"} · {autoPct}%
+                  </span>
                 </label>
               );
             })}
             {!rules.cvs_confirmed && (
-              <button className="safe" onClick={confirmAllCvs}>
-                One-Tap Confirm All 3 CVS Criteria
-              </button>
+              <div className="controls">
+                <button className="safe" onClick={confirmAllCvs}>
+                  One-Tap Confirm All 3 CVS Criteria
+                </button>
+                <button className="warn" onClick={overrideChecklist}>
+                  Override Checklist
+                </button>
+              </div>
             )}
           </div>
 
