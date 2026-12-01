@@ -42,5 +42,7 @@ CHOLEC80_TOOLS = [
 
 EVENT_DB_PATH = DATA_DIR / "events.db"
 EVENT_JSONL_PATH = DATA_DIR / "events.jsonl"
+AUDIT_JSON_PATH = DATA_DIR / "audit_log.json"
+AUDIT_CSV_PATH = DATA_DIR / "audit_log.csv"
 TECNO_CHECKPOINT_PATH = MODELS_DIR / "tecno_baseline.pt"
 EVAL_METRICS_PATH = OUTPUTS_DIR / "eval_metrics.json"

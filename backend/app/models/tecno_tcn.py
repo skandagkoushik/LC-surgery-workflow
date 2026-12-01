@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from collections import Counter, deque
+from typing import Deque, Optional, Tuple
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -87,3 +90,63 @@ class TeCNOCausalTCN(nn.Module):
             out = stage(F.softmax(out, dim=1))
             outputs.append(out)
         return outputs
+
+
+class PhaseAntiFlickerSmoother:
+    """Sliding-window majority-vote + hysteresis smoother for surgical phases."""
+
+    def __init__(
+        self,
+        window_size: int = 5,
+        min_votes: int = 3,
+        hysteresis_margin: float = 0.08,
+        ema_alpha: float = 0.65,
+    ) -> None:
+        self.window_size = max(3, window_size)
+        self.min_votes = max(2, min(min_votes, self.window_size))
+        self.hysteresis_margin = hysteresis_margin
+        self.ema_alpha = ema_alpha
+        self._ema_probs: Optional[torch.Tensor] = None
+        self._vote_window: Deque[int] = deque(maxlen=self.window_size)
+        self._stable_idx: Optional[int] = None
+        self._phase_entry_frame: int = 0
+
+    def reset(self) -> None:
+        self._ema_probs = None
+        self._vote_window.clear()
+        self._stable_idx = None
+        self._phase_entry_frame = 0
+
+    @property
+    def ema_probs(self) -> Optional[torch.Tensor]:
+        return self._ema_probs
+
+    def update(self, raw_probs: torch.Tensor, frame_idx: int) -> Tuple[int, float, torch.Tensor, float]:
+        """Smooth frame-level probabilities and return (phase_idx, confidence, ema_probs, elapsed_seconds)."""
+        if self._ema_probs is None:
+            self._ema_probs = raw_probs.detach().clone()
+        else:
+            self._ema_probs = self.ema_alpha * raw_probs.detach() + (1.0 - self.ema_alpha) * self._ema_probs
+
+        raw_idx = int(self._ema_probs.argmax().item())
+        self._vote_window.append(raw_idx)
+
+        if self._stable_idx is None:
+            self._stable_idx = raw_idx
+            self._phase_entry_frame = frame_idx
+        elif raw_idx != self._stable_idx:
+            counts = Counter(self._vote_window)
+            candidate_idx, candidate_votes = counts.most_common(1)[0]
+            stable_votes = counts.get(self._stable_idx, 0)
+
+            if candidate_idx != self._stable_idx and candidate_votes >= self.min_votes and candidate_votes > stable_votes:
+                cand_prob = float(self._ema_probs[candidate_idx].item())
+                stable_prob = float(self._ema_probs[self._stable_idx].item())
+                strong_consensus = candidate_votes >= max(self.min_votes, self.window_size - 1)
+                if cand_prob >= stable_prob + self.hysteresis_margin or strong_consensus:
+                    self._stable_idx = candidate_idx
+                    self._phase_entry_frame = frame_idx
+
+        phase_conf = round(float(self._ema_probs[self._stable_idx].item()), 3)
+        elapsed_seconds = round(max(0.0, float(frame_idx - self._phase_entry_frame)), 2)
+        return self._stable_idx, phase_conf, self._ema_probs, elapsed_seconds

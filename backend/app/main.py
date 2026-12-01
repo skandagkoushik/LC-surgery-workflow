@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI, File, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
@@ -69,6 +69,39 @@ class ClosureCountRequest(BaseModel):
 class PhaseOverrideRequest(BaseModel):
     phase_id: Optional[str] = None  # None clears manual override
     actor: str = "surgeon"
+
+
+class ChecklistOverrideRequest(BaseModel):
+    checklist_type: str = "auto"  # "cvs" | "closure" | "auto"
+    reason: Optional[str] = None
+    bypassed_items: Optional[List[Any]] = None
+    actor: str = "surgeon"
+
+
+async def _handle_checklist_override(
+    checklist_type: str = "auto",
+    reason: Optional[str] = None,
+    bypassed_items: Optional[List[Any]] = None,
+    actor: str = "surgeon",
+) -> Dict[str, Any]:
+    override_summary = pipeline.rules.override_checklist(
+        checklist_type=checklist_type,
+        reason=reason,
+        bypassed_items=bypassed_items,
+    )
+    state = pipeline.refresh_rules_in_state()
+    current_phase = state.get("current_phase") or state["active_phase"]
+    audit_record = pipeline.events.log_checklist_override(
+        case_id=pipeline.current_case_id or "manual",
+        frame_idx=pipeline.current_frame_idx,
+        current_phase=current_phase,
+        bypassed_items=override_summary["bypassed_items"],
+        actor=actor,
+        reason=override_summary["reason"],
+        checklist_type=override_summary["checklist_type"],
+    )
+    await pipeline.broadcast_state()
+    return {"state": state, "audit_record": audit_record, "override": override_summary}
 
 
 @app.get("/api/health")
@@ -168,6 +201,14 @@ async def action_cvs(req: CVSActionRequest) -> Dict[str, Any]:
 async def action_alert(req: AlertActionRequest) -> Dict[str, Any]:
     if req.action not in ("dismiss", "override"):
         raise HTTPException(status_code=400, detail="action must be 'dismiss' or 'override'")
+    if req.action == "override":
+        result = await _handle_checklist_override(
+            checklist_type="cvs",
+            reason=req.reason,
+            actor=req.actor,
+        )
+        return result["state"]
+
     pipeline.rules.dismiss_or_override_alert(req.action, reason=req.reason)
     state = pipeline.refresh_rules_in_state()
     pipeline.events.log(
@@ -180,6 +221,23 @@ async def action_alert(req: AlertActionRequest) -> Dict[str, Any]:
     )
     await pipeline.broadcast_state()
     return state
+
+
+@app.post("/api/action/checklist_override")
+async def action_checklist_override(req: ChecklistOverrideRequest) -> Dict[str, Any]:
+    result = await _handle_checklist_override(
+        checklist_type=req.checklist_type,
+        reason=req.reason,
+        bypassed_items=req.bypassed_items,
+        actor=req.actor,
+    )
+    return {
+        "event_type": "CHECKLIST_OVERRIDDEN",
+        "audit_record": result["audit_record"],
+        "override": result["override"],
+        "state": result["state"],
+        "rules": result["state"]["rules"],
+    }
 
 
 @app.post("/api/action/closure_count")
@@ -223,6 +281,11 @@ async def action_phase_override(req: PhaseOverrideRequest) -> Dict[str, Any]:
 @app.get("/api/events")
 def list_events(case_id: Optional[str] = None, limit: int = 100) -> Dict[str, Any]:
     return {"events": pipeline.events.list_events(case_id=case_id, limit=limit)}
+
+
+@app.get("/api/audit/overrides")
+def list_checklist_overrides(case_id: Optional[str] = None, limit: int = 100) -> Dict[str, Any]:
+    return {"overrides": pipeline.events.list_override_events(case_id=case_id, limit=limit)}
 
 
 @app.get("/api/packs")
@@ -269,7 +332,29 @@ async def websocket_live(ws: WebSocket) -> None:
     try:
         await ws.send_json(pipeline.latest_state)
         while True:
-            await ws.receive_text()
+            raw_msg = await ws.receive_text()
+            try:
+                msg = json.loads(raw_msg)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(msg, dict):
+                continue
+
+            ev_name = msg.get("event") or msg.get("event_type") or msg.get("type")
+            if ev_name == "CHECKLIST_OVERRIDDEN":
+                result = await _handle_checklist_override(
+                    checklist_type=str(msg.get("checklist_type", "auto")),
+                    reason=msg.get("reason"),
+                    bypassed_items=msg.get("bypassed_items"),
+                    actor=str(msg.get("actor", "surgeon")),
+                )
+                await ws.send_json(
+                    {
+                        "event": "CHECKLIST_OVERRIDDEN_ACK",
+                        "audit_record": result["audit_record"],
+                        "override": result["override"],
+                    }
+                )
     except WebSocketDisconnect:
         pipeline.clients.discard(ws)
     except Exception:

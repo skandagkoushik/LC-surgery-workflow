@@ -7,6 +7,8 @@ import logging
 import time
 from typing import Any, Dict, List, Optional, Set
 
+import cv2
+import numpy as np
 import torch
 import torch.nn.functional as F
 from fastapi import WebSocket
@@ -15,7 +17,7 @@ from app.config import CHOLEC80_PHASES, CHOLEC80_TOOLS, TECNO_CHECKPOINT_PATH
 from app.datasets.cholec80_loader import SurgicalCase, discover_cases
 from app.models.cbd_tracker import CBDOriginTracker, CBDTrackState
 from app.models.feature_extractor import ResNet50ToolEncoder
-from app.models.tecno_tcn import TeCNOCausalTCN
+from app.models.tecno_tcn import PhaseAntiFlickerSmoother, TeCNOCausalTCN
 from app.services.event_store import EventStore
 from app.services.rules_engine import SafetyRulesEngine
 from app.services.video_ingest import (
@@ -47,6 +49,12 @@ class SurgicalSafetyPipeline:
         self.rules = SafetyRulesEngine()
         self.events = EventStore()
         self.cbd_tracker = CBDOriginTracker()
+        self.phase_smoother = PhaseAntiFlickerSmoother(
+            window_size=5,
+            min_votes=3,
+            hysteresis_margin=0.08,
+            ema_alpha=0.65,
+        )
 
         self.clients: Set[WebSocket] = set()
         self._stream_task: Optional[asyncio.Task[None]] = None
@@ -57,6 +65,9 @@ class SurgicalSafetyPipeline:
         self.playback_speed: float = 1.0
         self._feature_history: List[torch.Tensor] = []
         self._ema_probs: Optional[torch.Tensor] = None
+        self._active_phase_id_for_timer: str = CHOLEC80_PHASES[0]["id"]
+        self._active_phase_entry_frame: int = 0
+        self._last_visual_cues: Dict[str, float] = {}
         self.latest_mjpeg_bytes: bytes = b""
         self._frame_seq: int = 0
         self._frame_event = asyncio.Event()
@@ -75,8 +86,86 @@ class SurgicalSafetyPipeline:
         else:
             logger.warning("Checkpoint not found at %s; using uninitialized weights.", TECNO_CHECKPOINT_PATH)
 
+    @staticmethod
+    def _format_cbd_payload(cbd_state: CBDTrackState) -> Dict[str, Any]:
+        return {
+            "initialized": cbd_state.initialized,
+            "status": cbd_state.status,
+            "confidence": cbd_state.confidence,
+            "bbox": cbd_state.bbox,
+            "center_xy": cbd_state.center_xy,
+            "displacement_px": cbd_state.displacement_px,
+            "polygon": cbd_state.polygon,
+            "landmarks": cbd_state.landmarks,
+            "reference_clarity": cbd_state.reference_clarity,
+            "anchor_locked": cbd_state.anchor_locked,
+            "warning": cbd_state.warning,
+        }
+
+    @staticmethod
+    def _extract_frame_cvs_cues(frame_bgr: np.ndarray) -> Dict[str, float]:
+        """Compute lightweight visual CVS cues from the laparoscopic frame."""
+        h, w = frame_bgr.shape[:2]
+        hsv = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2HSV)
+        gray = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2GRAY)
+
+        # 1) Hepatocystic triangle clearance ROI (central-lower Calot window)
+        calot_hsv = hsv[int(h * 0.35) : int(h * 0.80), int(w * 0.25) : int(w * 0.75)]
+        calot_gray = gray[int(h * 0.35) : int(h * 0.80), int(w * 0.25) : int(w * 0.75)]
+        if calot_hsv.size > 0:
+            # Dense yellow adipose tissue has hue ~15..35 and higher saturation
+            hue = calot_hsv[:, :, 0]
+            sat = calot_hsv[:, :, 1]
+            fat_mask = (hue >= 12) & (hue <= 38) & (sat >= 85)
+            fat_free = 1.0 - float(fat_mask.mean())
+            window_contrast = min(1.0, float(calot_gray.std()) / 42.0)
+            triangle_clearance = float(np.clip(0.55 * fat_free + 0.45 * window_contrast, 0.0, 1.0))
+        else:
+            triangle_clearance = 0.0
+
+        # 2) Cystic plate separation ROI (upper-central gallbladder-liver bed)
+        plate_gray = gray[int(h * 0.18) : int(h * 0.55), int(w * 0.28) : int(w * 0.72)]
+        if plate_gray.size > 0:
+            edges = cv2.Canny(plate_gray, 40, 120)
+            edge_density = min(1.0, float((edges > 0).mean()) / 0.14)
+            grad_y = np.abs(cv2.Sobel(plate_gray, cv2.CV_32F, 0, 1, ksize=3)).mean()
+            sep_strength = min(1.0, float(grad_y) / 22.0)
+            cystic_plate_separation = float(np.clip(0.5 * edge_density + 0.5 * sep_strength, 0.0, 1.0))
+        else:
+            cystic_plate_separation = 0.0
+
+        # 3) Two-structures-only signal in Calot pedicle band
+        band_gray = gray[int(h * 0.42) : int(h * 0.76), int(w * 0.30) : int(w * 0.70)]
+        if band_gray.size > 0:
+            gx = np.abs(cv2.Sobel(band_gray, cv2.CV_32F, 1, 0, ksize=3))
+            col_profile = gx.mean(axis=0)
+            thresh = float(col_profile.mean() + 0.6 * col_profile.std())
+            # Count distinct peak clusters across horizontal scan
+            above = col_profile > thresh
+            transitions = int(np.sum((~above[:-1]) & above[1:])) + (1 if above[0] else 0)
+            # Peak score when ~2..4 vertical wall edges (2 tubular structures) appear
+            if transitions in (2, 3, 4):
+                structure_match = 0.85
+            elif transitions in (1, 5):
+                structure_match = 0.50
+            else:
+                structure_match = 0.20
+            profile_contrast = min(1.0, float(col_profile.max()) / 35.0)
+            two_structures_score = float(np.clip(0.65 * structure_match + 0.35 * profile_contrast, 0.0, 1.0))
+        else:
+            two_structures_score = 0.0
+
+        return {
+            "triangle_clearance": round(triangle_clearance, 3),
+            "cystic_plate_separation": round(cystic_plate_separation, 3),
+            "two_structures_score": round(two_structures_score, 3),
+        }
+
     def _empty_state(self) -> Dict[str, Any]:
         eval_state = self.rules.evaluate("P1", [])
+        cbd_payload = self._format_cbd_payload(
+            CBDTrackState(False, None, 0.0, 0.0, "uninitialized", None)
+        )
         return {
             "running": False,
             "case_id": None,
@@ -84,18 +173,15 @@ class SurgicalSafetyPipeline:
             "total_frames": 0,
             "predicted_phase": CHOLEC80_PHASES[0],
             "active_phase": CHOLEC80_PHASES[0],
+            "current_phase": CHOLEC80_PHASES[0],
             "phase_confidence": 0.0,
+            "phase_elapsed_seconds": 0.0,
             "phase_probabilities": {p["id"]: 0.0 for p in CHOLEC80_PHASES},
             "detected_tools": [],
             "tool_probabilities": {t: 0.0 for t in CHOLEC80_TOOLS},
-            "cbd_track": {
-                "initialized": False,
-                "center_xy": None,
-                "displacement_px": 0.0,
-                "confidence": 0.0,
-                "status": "uninitialized",
-                "warning": None,
-            },
+            "cbd_track": cbd_payload,
+            "cbd_tracking": cbd_payload,
+            "automated_cvs": eval_state["automated_cvs"],
             "rules": eval_state,
             "latency_ms": 0.0,
             "frame_jpeg": "",
@@ -109,16 +195,23 @@ class SurgicalSafetyPipeline:
                 return c
         return None
 
+    def reset_temporal_state(self) -> None:
+        self.rules.reset_case_state()
+        self.cbd_tracker.reset()
+        self.phase_smoother.reset()
+        self._feature_history.clear()
+        self._ema_probs = None
+        self._active_phase_id_for_timer = CHOLEC80_PHASES[0]["id"]
+        self._active_phase_entry_frame = 0
+        self._last_visual_cues = {}
+
     async def start_case(self, case_id: str, speed: float = 1.0) -> Dict[str, Any]:
         await self.stop()
         case = self.get_case(case_id)
         if case is None:
             raise ValueError(f"Unknown case_id: {case_id}")
 
-        self.rules.reset_case_state()
-        self.cbd_tracker.reset()
-        self._feature_history.clear()
-        self._ema_probs = None
+        self.reset_temporal_state()
         self.current_case_id = case_id
         self.current_frame_idx = 0
         self.playback_speed = 0.0 if speed <= 0 else max(0.25, min(10.0, speed))
@@ -131,10 +224,7 @@ class SurgicalSafetyPipeline:
 
     async def start_live_camera(self, source: int | str = 0) -> Dict[str, Any]:
         await self.stop()
-        self.rules.reset_case_state()
-        self.cbd_tracker.reset()
-        self._feature_history.clear()
-        self._ema_probs = None
+        self.reset_temporal_state()
         case_id = f"live_capture_{source}"
         self.current_case_id = case_id
         self.current_frame_idx = 0
@@ -192,6 +282,10 @@ class SurgicalSafetyPipeline:
     def process_frame(self, frame_bgr: Any, frame_idx: int, total_frames: int = 0) -> Dict[str, Any]:
         """Run 1 FPS inference (ResNet-50 + TeCNO Causal TCN + CBD tracker + Rules)."""
         t0 = time.perf_counter()
+        if self._ema_probs is None:
+            self.phase_smoother.reset()
+            self._active_phase_entry_frame = frame_idx
+
         tensor = preprocess_for_resnet(frame_bgr).to(self.device)
         feats, tool_logits = self.encoder(tensor)
         self._feature_history.append(feats.squeeze(0))
@@ -204,32 +298,59 @@ class SurgicalSafetyPipeline:
         phase_logits = self.tecno(seq)[-1][:, :, -1]  # [1, C] at current causal step t
         probs = F.softmax(phase_logits, dim=-1).squeeze(0)
 
-        # Temporal EMA smoothing
-        if self._ema_probs is None:
-            self._ema_probs = probs
-        else:
-            self._ema_probs = 0.65 * probs + 0.35 * self._ema_probs
-
-        pred_idx = int(self._ema_probs.argmax().item())
-        pred_conf = round(float(self._ema_probs[pred_idx].item()), 3)
+        # Anti-flicker sliding-window majority-vote + hysteresis smoothing
+        pred_idx, pred_conf, ema_probs, _ = self.phase_smoother.update(probs, frame_idx)
+        self._ema_probs = ema_probs
         pred_phase = CHOLEC80_PHASES[pred_idx]
 
         tool_probs = torch.sigmoid(tool_logits).squeeze(0)
         detected_tools = [
             CHOLEC80_TOOLS[i] for i, p in enumerate(tool_probs.tolist()) if p >= 0.5
         ]
+        phase_probabilities = {
+            CHOLEC80_PHASES[i]["id"]: round(float(ema_probs[i].item()), 3)
+            for i in range(len(CHOLEC80_PHASES))
+        }
+        tool_probabilities = {
+            CHOLEC80_TOOLS[i]: round(float(tool_probs[i].item()), 3)
+            for i in range(len(CHOLEC80_TOOLS))
+        }
 
-        # Rules evaluation
-        rules_state = self.rules.evaluate(pred_phase["id"], detected_tools)
+        # Resolve effective phase for CBD tracking before rules evaluation
+        effective_phase_id = self.rules.manual_phase_override or pred_phase["id"]
+        effective_phase = next(
+            (p for p in self.rules.pack.get("phases", CHOLEC80_PHASES) if p["id"] == effective_phase_id),
+            pred_phase,
+        )
+
+        # CBD origin tracking (3D reference + 2D temporal memory)
+        cbd_state = self.cbd_tracker.update(frame_bgr, effective_phase["index"])
+        self._last_cbd_state = cbd_state
+        cbd_payload = self._format_cbd_payload(cbd_state)
+
+        # Automated CVS + Rules evaluation
+        visual_cues = self._extract_frame_cvs_cues(frame_bgr)
+        self._last_visual_cues = visual_cues
+        rules_state = self.rules.evaluate(
+            pred_phase["id"],
+            detected_tools,
+            frame_signals={
+                "frame_visual_cues": visual_cues,
+                "phase_probabilities": phase_probabilities,
+                "tool_probabilities": tool_probabilities,
+                "cbd_track": cbd_payload,
+            },
+        )
         active_phase_id = rules_state["active_phase_id"]
         active_phase = next(
             (p for p in self.rules.pack.get("phases", CHOLEC80_PHASES) if p["id"] == active_phase_id),
             pred_phase,
         )
 
-        # CBD origin tracking
-        cbd_state = self.cbd_tracker.update(frame_bgr, active_phase["index"])
-        self._last_cbd_state = cbd_state
+        if rules_state["phase_changed"] or active_phase_id != self._active_phase_id_for_timer:
+            self._active_phase_id_for_timer = active_phase_id
+            self._active_phase_entry_frame = frame_idx
+        phase_elapsed_seconds = round(max(0.0, float(frame_idx - self._active_phase_entry_frame)), 2)
 
         case_id = self.current_case_id or "live_feed"
         if rules_state["phase_changed"]:
@@ -267,24 +388,15 @@ class SurgicalSafetyPipeline:
             "total_frames": total_frames,
             "predicted_phase": pred_phase,
             "active_phase": active_phase,
+            "current_phase": active_phase,
             "phase_confidence": pred_conf,
-            "phase_probabilities": {
-                CHOLEC80_PHASES[i]["id"]: round(float(self._ema_probs[i].item()), 3)
-                for i in range(len(CHOLEC80_PHASES))
-            },
+            "phase_elapsed_seconds": phase_elapsed_seconds,
+            "phase_probabilities": phase_probabilities,
             "detected_tools": detected_tools,
-            "tool_probabilities": {
-                CHOLEC80_TOOLS[i]: round(float(tool_probs[i].item()), 3)
-                for i in range(len(CHOLEC80_TOOLS))
-            },
-            "cbd_track": {
-                "initialized": cbd_state.initialized,
-                "center_xy": cbd_state.center_xy,
-                "displacement_px": cbd_state.displacement_px,
-                "confidence": cbd_state.confidence,
-                "status": cbd_state.status,
-                "warning": cbd_state.warning,
-            },
+            "tool_probabilities": tool_probabilities,
+            "cbd_track": cbd_payload,
+            "cbd_tracking": cbd_payload,
+            "automated_cvs": rules_state["automated_cvs"],
             "rules": rules_state,
             "latency_ms": latency_ms,
             "frame_jpeg": frame_jpeg,
@@ -367,11 +479,31 @@ class SurgicalSafetyPipeline:
     def refresh_rules_in_state(self) -> Dict[str, Any]:
         pred_id = self.latest_state["predicted_phase"]["id"]
         tools = self.latest_state["detected_tools"]
-        rules_state = self.rules.evaluate(pred_id, tools)
+        frame_signals = (
+            {
+                "frame_visual_cues": self._last_visual_cues,
+                "phase_probabilities": self.latest_state.get("phase_probabilities", {}),
+                "tool_probabilities": self.latest_state.get("tool_probabilities", {}),
+                "cbd_track": self.latest_state.get("cbd_tracking", {}),
+            }
+            if self._last_visual_cues
+            else None
+        )
+        rules_state = self.rules.evaluate(pred_id, tools, frame_signals=frame_signals)
         self.latest_state["rules"] = rules_state
+        self.latest_state["automated_cvs"] = rules_state["automated_cvs"]
         active_id = rules_state["active_phase_id"]
-        self.latest_state["active_phase"] = next(
+        active_phase = next(
             (p for p in self.rules.pack.get("phases", CHOLEC80_PHASES) if p["id"] == active_id),
             self.latest_state["predicted_phase"],
+        )
+        self.latest_state["active_phase"] = active_phase
+        self.latest_state["current_phase"] = active_phase
+        if active_id != self._active_phase_id_for_timer:
+            self._active_phase_id_for_timer = active_id
+            self._active_phase_entry_frame = self.current_frame_idx
+        self.latest_state["phase_elapsed_seconds"] = round(
+            max(0.0, float(self.current_frame_idx - self._active_phase_entry_frame)),
+            2,
         )
         return self.latest_state

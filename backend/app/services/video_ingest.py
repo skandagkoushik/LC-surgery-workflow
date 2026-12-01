@@ -25,27 +25,50 @@ def preprocess_for_resnet(frame_bgr: np.ndarray) -> torch.Tensor:
     return torch.from_numpy(norm).permute(2, 0, 1).unsqueeze(0)
 
 
-def annotate_and_encode_jpeg(
+def _draw_hud_overlay(
     frame_bgr: np.ndarray,
     phase_label: str,
     cbd_state: CBDTrackState,
     clipper_alert: bool,
-) -> str:
-    """Draw CBD landmark overlay and safety status on frame and return base64 JPEG."""
+    font_scale: float = 0.5,
+) -> np.ndarray:
+    """Render CBD bounding box/landmarks, uncertainty warning, and phase HUD."""
     vis = frame_bgr.copy()
-    if cbd_state.initialized and cbd_state.center_xy is not None:
-        color = (0, 220, 120) if cbd_state.status == "tracking" else (0, 165, 255)
-        cv2.circle(vis, cbd_state.center_xy, 14, color, 2)
-        cv2.putText(
-            vis,
-            f"CBD ({cbd_state.confidence:.2f})",
-            (max(4, cbd_state.center_xy[0] - 28), max(16, cbd_state.center_xy[1] - 18)),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.42,
-            color,
-            1,
-            cv2.LINE_AA,
-        )
+    if cbd_state.initialized:
+        if cbd_state.status == "tracking" and cbd_state.bbox is not None:
+            bx, by, bw, bh = cbd_state.bbox
+            color = (0, 220, 120)
+            cv2.rectangle(vis, (bx, by), (bx + bw, by + bh), color, 2)
+            if cbd_state.center_xy is not None:
+                cv2.circle(vis, cbd_state.center_xy, 4, color, -1)
+            if cbd_state.landmarks:
+                for lx, ly in cbd_state.landmarks:
+                    cv2.circle(vis, (lx, ly), 2, (120, 255, 200), -1)
+            cv2.putText(
+                vis,
+                f"CBD ({cbd_state.confidence:.2f})",
+                (max(4, bx), max(16, by - 6)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.42,
+                color,
+                1,
+                cv2.LINE_AA,
+            )
+        elif cbd_state.status == "uncertain":
+            warn_color = (0, 165, 255)
+            cv2.putText(
+                vis,
+                f"CBD: UNCERTAIN ({cbd_state.confidence:.2f})",
+                (8, vis.shape[0] - 12),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.48,
+                warn_color,
+                1,
+                cv2.LINE_AA,
+            )
+        elif cbd_state.center_xy is not None:
+            color = (0, 165, 255)
+            cv2.circle(vis, cbd_state.center_xy, 14, color, 2)
 
     if clipper_alert:
         cv2.rectangle(vis, (2, 2), (vis.shape[1] - 3, vis.shape[0] - 3), (0, 0, 255), 3)
@@ -53,14 +76,24 @@ def annotate_and_encode_jpeg(
     cv2.putText(
         vis,
         phase_label,
-        (8, 20),
+        (8, 20 if font_scale <= 0.5 else 22),
         cv2.FONT_HERSHEY_SIMPLEX,
-        0.5,
+        font_scale,
         (240, 248, 255),
         1,
         cv2.LINE_AA,
     )
+    return vis
 
+
+def annotate_and_encode_jpeg(
+    frame_bgr: np.ndarray,
+    phase_label: str,
+    cbd_state: CBDTrackState,
+    clipper_alert: bool,
+) -> str:
+    """Draw CBD landmark overlay and safety status on frame and return base64 JPEG."""
+    vis = _draw_hud_overlay(frame_bgr, phase_label, cbd_state, clipper_alert, font_scale=0.5)
     ok, buf = cv2.imencode(".jpg", vis, [int(cv2.IMWRITE_JPEG_QUALITY), 80])
     if not ok:
         return ""
@@ -135,22 +168,6 @@ def encode_mjpeg_frame(
     clipper_alert: bool,
 ) -> bytes:
     """Annotate frame with HUD overlay and encode as raw JPEG bytes for MJPEG streaming."""
-    vis = frame_bgr.copy()
-    if cbd_state.initialized and cbd_state.center_xy is not None:
-        color = (0, 220, 120) if cbd_state.status == "tracking" else (0, 165, 255)
-        cv2.circle(vis, cbd_state.center_xy, 14, color, 2)
-        cv2.putText(
-            vis,
-            f"CBD ({cbd_state.confidence:.2f})",
-            (max(4, cbd_state.center_xy[0] - 28), max(16, cbd_state.center_xy[1] - 18)),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.42,
-            color,
-            1,
-            cv2.LINE_AA,
-        )
-    if clipper_alert:
-        cv2.rectangle(vis, (2, 2), (vis.shape[1] - 3, vis.shape[0] - 3), (0, 0, 255), 3)
-    cv2.putText(vis, phase_label, (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (240, 248, 255), 1, cv2.LINE_AA)
+    vis = _draw_hud_overlay(frame_bgr, phase_label, cbd_state, clipper_alert, font_scale=0.55)
     ok, buf = cv2.imencode(".jpg", vis, [int(cv2.IMWRITE_JPEG_QUALITY), 82])
     return buf.tobytes() if ok else b""
