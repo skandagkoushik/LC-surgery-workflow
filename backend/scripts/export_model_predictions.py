@@ -25,7 +25,10 @@ def main() -> None:
     pred_root.mkdir(parents=True, exist_ok=True)
     OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    test_cases = [c for c in discover_cases() if c.split == "test"]
+    test_cases = [
+        c for c in discover_cases()
+        if c.split == "test" and c.dataset in ("endoscapes2023", "cholecseg8k")
+    ]
     # Pick up to 2 Endoscapes + 2 CholecSeg8k cases for visual grid diversity
     preview_ids = {
         c.case_id

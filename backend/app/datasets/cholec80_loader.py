@@ -81,11 +81,14 @@ def discover_cases(base_dir: Optional[Path] = None) -> List[SurgicalCase]:
     """Discover Cholec80, HeiChole, and Endoscapes-annotated cases under `data/`."""
     root = base_dir or DATA_DIR
     cvs_all = load_cvs_annotations(root / "endoscapes_sample" / "cvs_annotations.json")
+    final_demo_cvs = load_cvs_annotations(root / "final_demo" / "cvs_annotations.json")
+    cvs_all.update(final_demo_cvs)
     cases: List[SurgicalCase] = []
 
     dataset_dirs = [
         ("endoscapes2023", root / "endoscapes_real"),
         ("cholecseg8k", root / "cholecseg8k_real"),
+        ("final_demo", root / "final_demo"),
         ("cholec80_official", root / "cholec80"),
         ("heichole_official", root / "heichole"),
         ("uploaded", root / "uploaded"),

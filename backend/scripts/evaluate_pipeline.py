@@ -18,7 +18,10 @@ from app.services.video_ingest import iter_video_frames_1fps
 
 def main() -> None:
     pipeline = SurgicalSafetyPipeline()
-    cases = [c for c in discover_cases() if c.split == "test"]
+    cases = [
+        c for c in discover_cases()
+        if c.split == "test" and c.dataset in ("endoscapes2023", "cholecseg8k")
+    ]
 
     total_frames = 0
     correct_frames = 0

@@ -4,3 +4,7 @@ __pycache__/
 .pytest_tmp/
 frontend/node_modules/
 data/events.db
+data/audit_log.csv
+data/audit_log.json
+data/final_demo/
+datasets_organized/final_demo/

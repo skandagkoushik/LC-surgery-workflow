@@ -37,13 +37,27 @@ class SurgicalSafetyPipeline:
 
     def __init__(self) -> None:
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        self.encoder = ResNet50ToolEncoder(pretrained=not TECNO_CHECKPOINT_PATH.exists()).to(self.device)
+        ckpt = None
+        if TECNO_CHECKPOINT_PATH.exists():
+            ckpt = torch.load(TECNO_CHECKPOINT_PATH, map_location=self.device, weights_only=True)
+        arch = ckpt.get("arch", "resnet50") if ckpt else "resnet50"
+        num_stages = int(ckpt.get("num_stages", 2)) if ckpt else 2
+        num_layers = int(ckpt.get("num_layers", 4)) if ckpt else 4
+        f_maps = int(ckpt.get("f_maps", 64)) if ckpt else 64
+
+        self.encoder = ResNet50ToolEncoder(
+            pretrained=(ckpt is None),
+            arch=arch,
+        ).to(self.device)
         self.tecno = TeCNOCausalTCN(
             in_dim=self.encoder.embed_dim,
             num_classes=len(CHOLEC80_PHASES),
+            num_stages=num_stages,
+            num_layers=num_layers,
+            f_maps=f_maps,
         ).to(self.device)
         self._has_cvs_head: bool = False
-        self._load_checkpoint()
+        self._load_checkpoint(ckpt)
         self.encoder.eval()
         self.tecno.eval()
 
@@ -77,17 +91,24 @@ class SurgicalSafetyPipeline:
 
         self.latest_state: Dict[str, Any] = self._empty_state()
 
-    def _load_checkpoint(self) -> None:
-        if TECNO_CHECKPOINT_PATH.exists():
+    def _load_checkpoint(self, ckpt: Optional[Dict[str, Any]] = None) -> None:
+        if ckpt is None and TECNO_CHECKPOINT_PATH.exists():
             ckpt = torch.load(TECNO_CHECKPOINT_PATH, map_location=self.device, weights_only=True)
+        if ckpt is not None:
             if "backbone" in ckpt:
                 self.encoder.backbone.load_state_dict(ckpt["backbone"])
             self.encoder.tool_head.load_state_dict(ckpt["tool_head"])
             if "cvs_head" in ckpt:
                 self.encoder.cvs_head.load_state_dict(ckpt["cvs_head"])
                 self._has_cvs_head = True
+            if "anatomy_head" in ckpt:
+                self.encoder.anatomy_head.load_state_dict(ckpt["anatomy_head"])
             self.tecno.load_state_dict(ckpt["tecno"])
-            logger.info("Loaded fine-tuned open-source ResNet-50 + TeCNO checkpoint from %s", TECNO_CHECKPOINT_PATH)
+            logger.info(
+                "Loaded fine-tuned %s + TeCNO checkpoint from %s",
+                ckpt.get("arch", "resnet50"),
+                TECNO_CHECKPOINT_PATH,
+            )
         else:
             logger.warning("Checkpoint not found at %s; using uninitialized weights.", TECNO_CHECKPOINT_PATH)
 

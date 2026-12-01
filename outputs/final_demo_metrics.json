@@ -1,0 +1,69 @@
+{
+  "model_architecture": "ConvNeXt-Small (fine-tuned top stages, ~50M params) + TeCNO Causal MS-TCN + Multi-Task Tool/CVS/Anatomy Heads",
+  "device": "cuda",
+  "total_params_millions": 49.47,
+  "checkpoint": "models/tecno_baseline.pt",
+  "training_seconds": 3005.0,
+  "final_demo_train_metrics": {
+    "cvs_acc_pct": 96.28,
+    "cvs_per_criterion_acc_pct": [
+      96.45,
+      97.63,
+      94.77
+    ],
+    "cvs_per_criterion_f1_pct": [
+      89.5,
+      90.08,
+      87.17
+    ],
+    "cvs_macro_f1_pct": 88.92,
+    "cvs_eval_frames": 6960,
+    "anatomy_acc_pct": 93.59,
+    "anatomy_eval_frames": 12560,
+    "cholecseg8k_grasper_acc_pct": 99.59,
+    "cholecseg8k_hook_acc_pct": 99.75,
+    "tool_eval_frames": 5600
+  },
+  "final_demo_val_metrics": {
+    "cvs_acc_pct": 85.7,
+    "cvs_per_criterion_acc_pct": [
+      84.3,
+      89.27,
+      83.53
+    ],
+    "cvs_per_criterion_f1_pct": [
+      45.21,
+      44.69,
+      44.99
+    ],
+    "cvs_macro_f1_pct": 44.96,
+    "cvs_eval_frames": 2331,
+    "anatomy_acc_pct": 90.01,
+    "anatomy_eval_frames": 3531,
+    "cholecseg8k_grasper_acc_pct": 86.75,
+    "cholecseg8k_hook_acc_pct": 98.42,
+    "tool_eval_frames": 1200
+  },
+  "final_demo_test_metrics": {
+    "cvs_acc_pct": 79.84,
+    "cvs_per_criterion_acc_pct": [
+      76.76,
+      83.1,
+      79.66
+    ],
+    "cvs_per_criterion_f1_pct": [
+      35.69,
+      28.64,
+      60.81
+    ],
+    "cvs_macro_f1_pct": 41.71,
+    "cvs_eval_frames": 1799,
+    "anatomy_acc_pct": 92.33,
+    "anatomy_eval_frames": 3079,
+    "cholecseg8k_grasper_acc_pct": 100.0,
+    "cholecseg8k_hook_acc_pct": 67.73,
+    "tool_eval_frames": 1280
+  },
+  "final_demo_test_phase_acc_pct": 99.26,
+  "test_clipper_f1_pct": 33.33
+}
