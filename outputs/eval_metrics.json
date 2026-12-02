@@ -1,17 +1,17 @@
 {
   "model_architecture": "ImageNet ResNet-50 (frozen) + Regularized TeCNO Causal MS-TCN + 7-Tool Head + CVS Head",
   "train_phase_accuracy_pct": 72.57,
-  "cholec80_test_phase_accuracy_pct": 70.03,
+  "cholec80_test_phase_accuracy_pct": 73.17,
   "published_tecno_cholec80_pct": 88.56,
   "avg_tcn_latency_ms_per_frame": 0.13,
   "checkpoint": "models/tecno_baseline.pt",
-  "endoscapes_test_phase_accuracy_pct": 52.68,
-  "cholecseg8k_test_phase_accuracy_pct": 81.14,
+  "endoscapes_test_phase_accuracy_pct": 58.04,
+  "cholecseg8k_test_phase_accuracy_pct": 82.86,
   "heichole_external_phase_accuracy_pct": 0.0,
   "generalization_drop_pct": 0.0,
   "gate_timing_cvs_before_clipper_pct": 100.0,
   "false_alerts_per_safe_video": 0.0,
   "cbd_tracking_rate_pct": 58.89,
-  "automated_cvs_criteria_accuracy_pct": 71.43,
-  "avg_end_to_end_latency_ms_per_frame": 84.6
+  "automated_cvs_criteria_accuracy_pct": 71.73,
+  "avg_end_to_end_latency_ms_per_frame": 72.03
 }
